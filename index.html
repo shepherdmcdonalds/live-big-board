@@ -3158,8 +3158,6 @@
       92%  { opacity: .95; }
       100% { transform: translate3d(-16px, 1120px, 0); opacity: 0; }
     }
-    /* Snow never renders in Peak Mode. */
-    .board.peak-on .snow { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .snow span { animation: none; }
     }
@@ -4998,8 +4996,8 @@
       /* Winter Night Snowfall: 30 small flakes drift over the board.
          Pure decoration (pointer-events: none on the layer, flakes are
          2-5.5px at low opacity so no text or number is ever obscured).
-         Negative delays mean snow is already falling on load. The layer
-         is hidden in Peak Mode by CSS (.board.peak-on .snow). */
+         Negative delays mean snow is already falling on load. Snow falls
+         on every view, including Peak Mode / Game Time. */
       (function () {
         var snow = document.querySelector("#board .snow");
         if (!snow) return;
