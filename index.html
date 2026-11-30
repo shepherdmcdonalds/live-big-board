@@ -2924,6 +2924,92 @@
         html:not(.stacked) .board.homealonepic-on .lights { margin: 0 148px; }
         .board.homealonepic-on .lights { display: none; }
         .board.homealonepic-on { padding-bottom: 24px; background: #0a2a5e; }
+        /* ---------- HOME ALONE VIDEO view (launch-day TV ad, muted) ---------- */
+        .havideo-view { display: none; }
+        .board.havideo-on .havideo-view {
+          display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
+          margin: 0; background: #000000;
+        }
+        .ha-video-wrap { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; }
+        .ha-video-wrap iframe {
+          position: absolute; inset: 0; width: 100%; height: 100%;
+          border: 0; display: block; background: #000000;
+        }
+        .board.havideo-on main, .board.havideo-on .wins, .board.havideo-on footer { display: none; }
+        .board.havideo-on header { padding: 1px 40px; }
+        .board.havideo-on .brand h1 { font-size: 34px; }
+        .board.havideo-on .clock-time { font-size: 34px; }
+        .board.havideo-on .clock-date { font-size: 24px; margin-top: 1px; }
+        .board.havideo-on .clock { display: flex; align-items: baseline; gap: 16px; }
+        .board.havideo-on .clock-date { margin-top: 0; }
+        .board.havideo-on > .totals-sec { display: none; }
+        html:not(.stacked) .board.havideo-on .havideo-view { margin-left: 0; margin-right: 0; }
+        html:not(.stacked) .board.havideo-on header { margin: 0 148px; }
+        html:not(.stacked) .board.havideo-on .lights { margin: 0 148px; }
+        .board.havideo-on .lights { display: none; }
+        .board.havideo-on { padding-bottom: 24px; background: #000000; }
+        /* ---------- TOUCHDOWN CELEBRATION (Dec 1 peak video breaks only) ----------
+           Full-board overlay shown for the first 10 seconds of a peak video
+           break when the last closed hour was all green. Pure CSS/JS confetti,
+           no media files, no sound. Hidden unless JS adds .show. */
+        .ha-celeb {
+          display: none;
+          position: absolute; inset: 0; z-index: 55;
+          flex-direction: column; align-items: center; justify-content: center;
+          text-align: center; overflow: hidden;
+          background: radial-gradient(ellipse at center, #16283f 0%, #0d1b2e 72%);
+        }
+        .ha-celeb.show { display: flex; }
+        .ha-celeb-eyebrow {
+          font-size: 30px; font-weight: 700; letter-spacing: 0.38em;
+          text-transform: uppercase; color: rgba(255, 255, 255, 0.62);
+          margin-bottom: 20px;
+        }
+        .ha-celeb-head {
+          font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+          font-size: 152px; line-height: 0.98; letter-spacing: 0.015em;
+          text-transform: uppercase; white-space: nowrap;
+          animation: celebFlash 0.8s linear infinite;
+        }
+        .ha-celeb-bottom {
+          margin-top: 34px; font-size: 35px; font-weight: 700;
+          letter-spacing: 0.05em; color: #cfe3f7; white-space: nowrap;
+        }
+        .ha-celeb-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .ha-celeb-confetti span {
+          position: absolute; top: -4vh; display: block; border-radius: 2px;
+          animation-name: celebFall; animation-timing-function: linear; animation-iteration-count: infinite;
+        }
+        @keyframes celebFall {
+          0% { transform: translate3d(0, -4vh, 0) rotate(0deg); opacity: 1; }
+          92% { opacity: 1; }
+          100% { transform: translate3d(3vw, 108vh, 0) rotate(660deg); opacity: 0; }
+        }
+        .ha-celeb-inner { position: relative; z-index: 2; padding: 0 60px; animation: celebIn 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+        @keyframes celebIn {
+          0% { transform: scale(0.2) rotate(-4deg); opacity: 0; }
+          60% { transform: scale(1.13) rotate(1.5deg); opacity: 1; }
+          100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .ha-celeb-line2 {
+          margin-top: 30px;
+          font-family: "Barlow Condensed", "Barlow", sans-serif; font-weight: 700;
+          font-size: 86px; line-height: 1.05; letter-spacing: 0.03em;
+          text-transform: uppercase; white-space: nowrap;
+          animation: celebFlashAlt 0.8s linear infinite;
+        }
+        @keyframes celebFlash {
+          0%, 49% { color: #35d465; text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 44px rgba(53, 212, 101, 0.65); }
+          50%, 100% { color: #ffd34d; text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 0 44px rgba(255, 211, 77, 0.65); }
+        }
+        @keyframes celebFlashAlt {
+          0%, 49% { color: #ffd34d; text-shadow: 0 5px 0 rgba(0,0,0,0.35), 0 0 36px rgba(255, 211, 77, 0.6); }
+          50%, 100% { color: #35d465; text-shadow: 0 5px 0 rgba(0,0,0,0.35), 0 0 36px rgba(53, 212, 101, 0.55); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ha-celeb-confetti span, .ha-celeb-inner,
+          .ha-celeb-head, .ha-celeb-line2 { animation: none; }
+        }
         .ha-head {
           flex: 0 0 auto; background: #12263F; color: #fff; border-bottom: 4px solid #0077E6;
           border-radius: 12px; box-shadow: var(--shadow); padding: 2px 28px 3px;
@@ -2981,6 +3067,8 @@
         .stacked .board.homealone-on .homealone-view { margin: 10px 14px 0; }
         .stacked .homealonepic-view { margin: 0; }
         .stacked .board.homealonepic-on .homealonepic-view { margin: 0; }
+        .stacked .havideo-view { margin: 0; }
+        .stacked .board.havideo-on .havideo-view { margin: 0; }
         .stacked .ha-head { flex-wrap: wrap; }
         .stacked .ha-head h2 { font-size: 40px; white-space: normal; }
         .stacked .ha-head p { white-space: normal; }
@@ -3179,15 +3267,15 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
     }
     /* Home header (no view class active): the translucent night bar. */
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.haprep-on):not(.habuilds-on) header {
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) header {
       background-color: rgba(6, 13, 24, .55);
       color: #f2f7fc;
     }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.haprep-on):not(.habuilds-on) .clock-time { color: #bcd2e8; }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.haprep-on):not(.habuilds-on) .clock-date { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) .clock-time { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) .clock-date { color: #bcd2e8; }
     /* Other pages' shared header: navy gradient under the candy trim. */
     .board.promo-on header, .board.seven-on header, .board.food-on header,
-    .board.homealone-on header, .board.homealonepic-on header,
+    .board.homealone-on header, .board.homealonepic-on header, .board.havideo-on header,
     .board.haprep-on header, .board.habuilds-on header {
       background-image: repeating-linear-gradient(45deg, #c62828 0 24px, #ffffff 24px 48px), linear-gradient(180deg, #12263f, #0a1728);
       background-size: 100% 16px, 100% 100%; background-position: top left, top left; background-repeat: no-repeat, no-repeat;
@@ -4182,7 +4270,22 @@
           </div>
         </section>
 
-                <section class="haprep-view" aria-label="Home Alone Meal Prep Day Checklist">
+                <section class="havideo-view" aria-label="Home Alone Meal launch video">
+          <div class="ha-video-wrap"><iframe id="haVideoFrame" title="McDonald&rsquo;s Home Alone Meal TV ad" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </section>
+
+        <div class="ha-celeb" id="haCeleb" aria-hidden="true">
+          <div class="ha-celeb-confetti" id="haCelebConfetti"></div>
+          <div class="ha-celeb-inner">
+            <div class="ha-celeb-eyebrow">Game Time</div>
+            <div class="ha-celeb-head">Congratulations</div>
+            <div class="ha-celeb-head">Touchdown!</div>
+            <div class="ha-celeb-line2">All Green for Last Hour!</div>
+            <div class="ha-celeb-bottom">OEPE &#10003;&nbsp;&nbsp;R2P &#10003;&nbsp;&nbsp;KVS &#10003;&nbsp;&nbsp;Healthy Usage &#10003;</div>
+          </div>
+        </div>
+
+        <section class="haprep-view" aria-label="Home Alone Meal Prep Day Checklist">
           <div class="hap-head">
             <div class="hap-head-text">
               <h2>Home Alone Meal &mdash; Prep Checklist</h2>
@@ -4516,6 +4619,14 @@
         var navNext = document.getElementById("navNext");
         var navPrevLabel = document.getElementById("navPrevLabel");
         var navNextLabel = document.getElementById("navNextLabel");
+        var haVideoFrame = document.getElementById("haVideoFrame");
+        var HA_VIDEO_URL = "https://www.youtube-nocookie.com/embed/A4c6TvOxSko?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1";
+        var haCeleb = document.getElementById("haCeleb");
+        var haCelebConfetti = document.getElementById("haCelebConfetti");
+        var celebBreakId = -1;    // peak-cycle index the celebration state belongs to
+        var celebAllGreen = false; // last closed hour all green for this break
+        var celebActiveNow = false; // celebration overlay is in its 10-second window
+        var celebPopulatedFor = -2; // break index the confetti was built for
         var cards = board.querySelectorAll(".peak-card");
         var hourRows = board.querySelectorAll(".pg-row[data-start]");
         var totalsSec = board.querySelector(".totals-sec");
@@ -4572,10 +4683,98 @@
           rotInd.textContent = paused ? "Auto-rotate: Paused" : "Auto-rotate: On";
           rotInd.classList.toggle("paused", paused);
         }
-        var VIEW_ORDER = ["off", "seven", "haprep", "habuilds", "promo", "homealone", "homealonepic", "food", "peak"];
-        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", homealone: "Home Alone Meal", homealonepic: "Home Alone Picture", haprep: "Prep Checklist", habuilds: "Box Builds", food: "Food Cost", seven: "6 to 10", peak: "Peak" };
+        var VIEW_ORDER = ["off", "seven", "haprep", "habuilds", "promo", "homealone", "homealonepic", "havideo", "food", "peak"];
+        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", homealone: "Home Alone Meal", homealonepic: "Home Alone Picture", havideo: "Home Alone Video", haprep: "Prep Checklist", habuilds: "Box Builds", food: "Food Cost", seven: "6 to 10", peak: "Peak" };
         var ROT_ORDER = ["off", "seven", "haprep", "habuilds"];
-        var ROT_DURATIONS = { off: 30000, seven: 30000, haprep: 60000, habuilds: 60000 };
+        var ROT_DURATIONS = { off: 30000, seven: 30000, haprep: 60000, habuilds: 60000, havideo: 60000 };
+        /* Launch day (Tue Dec 1, 2026, local/board time): the rotation is
+           exactly Home, the Home Alone video, Box Builds, and the DAR
+           (6 to 10) — and during peak windows Peak Mode breaks for the
+           video for 60 seconds in every 300-second cycle (240s Peak +
+           60s video). From Dec 1 onward the Prep Checklist and the Home
+           Alone countdown picture views are gone from the board entirely
+           (out of VIEW_ORDER, nav, and the DOM); after launch day the
+           rotation settles to Home, DAR, and Box Builds with no video. */
+        var ROT_ORDER_LAUNCH = ["off", "havideo", "habuilds", "seven"];
+        var ROT_ORDER_POST = ["off", "seven", "habuilds"];
+        var peakSince = null; // start of the current auto Peak window (Dec 1 video-break cycle)
+        function isLaunchDay(d) {
+          return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 1;
+        }
+        function isPreLaunchDay(d) {
+          return d.getFullYear() === 2026 && d.getMonth() === 10 && d.getDate() === 30;
+        }
+        function isPostLaunch(d) {
+          return (d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) >= 20261201;
+        }
+        function rotOrderFor(d) {
+          if (isLaunchDay(d)) return ROT_ORDER_LAUNCH;
+          if (isPostLaunch(d)) return ROT_ORDER_POST;
+          return ROT_ORDER;
+        }
+        function viewOrderFor(d) {
+          if (!isPostLaunch(d)) return VIEW_ORDER;
+          return VIEW_ORDER.filter(function (v) { return v !== "haprep" && v !== "homealonepic"; });
+        }
+        /* All-green check for the touchdown celebration: the most recently
+           CLOSED hour row in the current peak's card counts only when all
+           four metric cells are present and marked val-good (OEPE 130 or
+           less, R2P under 100, KVS 50 or less, Healthy Usage 75% or more).
+           Any dash, miss, in-progress hour, or no closed hour yet = false. */
+        function lastClosedHourAllGreen(now) {
+          var cp = currentPeakName(now);
+          if (!cp) return false;
+          var card = document.querySelector('.peak-card[data-peak="' + cp + '"]');
+          if (!card) return false;
+          var rows = card.querySelectorAll(".pg-row[data-start]");
+          var h = now.getHours();
+          var best = null;
+          var bestEnd = -1;
+          for (var i = 0; i < rows.length; i++) {
+            var e = parseInt(rows[i].getAttribute("data-end"), 10);
+            if (e <= h && e > bestEnd && !rows[i].classList.contains("inprogress")) { best = rows[i]; bestEnd = e; }
+          }
+          if (!best) return false;
+          var cells = best.querySelectorAll(".c-val");
+          if (cells.length < 4) return false;
+          for (var j = 0; j < cells.length; j++) {
+            if (!cells[j].classList.contains("val-good")) return false;
+          }
+          return true;
+        }
+        function buildCelebConfetti() {
+          if (!haCelebConfetti) return;
+          haCelebConfetti.innerHTML = "";
+          var colors = ["#35d465", "#ffd34d", "#ffffff"];
+          for (var i = 0; i < 42; i++) {
+            var s = document.createElement("span");
+            var size = 10 + Math.random() * 14;
+            s.style.left = (Math.random() * 100) + "%";
+            s.style.width = size + "px";
+            s.style.height = (size * 0.62) + "px";
+            s.style.background = colors[i % colors.length];
+            s.style.animationDuration = (2.6 + Math.random() * 2.6) + "s";
+            s.style.animationDelay = (-Math.random() * 4) + "s";
+            haCelebConfetti.appendChild(s);
+          }
+        }
+        /* Keeps the celebration overlay and the delayed video start in sync
+           with the break state computed in tick(): while the celebration is
+           in its 10-second window the overlay shows and the iframe stays
+           unloaded; the moment it ends, the overlay hides and the video
+           src is set so the ad plays for the rest of the break. */
+        function syncCeleb() {
+          if (!haCeleb) return;
+          var show = celebActiveNow && (appliedMode === "havideo" || appliedMode === "peak");
+          haCeleb.classList.toggle("show", show);
+          if (show && celebPopulatedFor !== celebBreakId) {
+            celebPopulatedFor = celebBreakId;
+            buildCelebConfetti();
+          }
+          if (appliedMode === "havideo" && !celebActiveNow && haVideoFrame && !haVideoFrame.getAttribute("src")) {
+            haVideoFrame.setAttribute("src", HA_VIDEO_URL);
+          }
+        }
 
         function autoMode(d) {
           var mins = d.getHours() * 60 + d.getMinutes();
@@ -4591,6 +4790,32 @@
         }
         function applyMode(mode, now) {
           appliedMode = mode;
+          /* From Dec 1, 2026 onward the Prep Checklist and countdown
+             picture views are removed from the board entirely: their
+             sections leave the DOM and their view buttons are hidden, so
+             nothing can render or navigate to them. Before Dec 1 this
+             block never runs and both views behave exactly as today. */
+          if (isPostLaunch(now)) {
+            var hpSec = document.querySelector(".haprep-view");
+            if (hpSec) hpSec.parentNode.removeChild(hpSec);
+            var picSec = document.querySelector(".homealonepic-view");
+            if (picSec) picSec.parentNode.removeChild(picSec);
+            if (btnHaprep) btnHaprep.style.display = "none";
+            if (btnHomeAlonePic) btnHomeAlonePic.style.display = "none";
+            if (btnHaprepP) btnHaprepP.style.display = "none";
+            if (btnHomeAlonePicP) btnHomeAlonePicP.style.display = "none";
+          }
+          /* Home Alone video: the YouTube iframe loads only while the
+             video view is on screen (muted autoplay), and its src is
+             cleared the moment the board leaves the view so it never
+             keeps streaming in the background. */
+          if (haVideoFrame) {
+            if (mode === "havideo" && !celebActiveNow) {
+              if (haVideoFrame.getAttribute("src") !== HA_VIDEO_URL) haVideoFrame.setAttribute("src", HA_VIDEO_URL);
+            } else if (mode !== "havideo" && haVideoFrame.getAttribute("src")) {
+              haVideoFrame.removeAttribute("src");
+            }
+          }
           /* Running totals: in Peak Mode the strip sits directly under the
              Game Time banner (moved out of main, right after the alarm);
              off-peak it lives in main under the scoreboard tiles. */
@@ -4607,6 +4832,8 @@
           root.classList.toggle("homealone-on", mode === "homealone");
           board.classList.toggle("homealonepic-on", mode === "homealonepic");
           root.classList.toggle("homealonepic-on", mode === "homealonepic");
+          board.classList.toggle("havideo-on", mode === "havideo");
+          root.classList.toggle("havideo-on", mode === "havideo");
           board.classList.toggle("haprep-on", mode === "haprep");
           root.classList.toggle("haprep-on", mode === "haprep");
           board.classList.toggle("habuilds-on", mode === "habuilds");
@@ -4651,9 +4878,11 @@
           if (btnHabuildsP) btnHabuildsP.setAttribute("aria-pressed", mode === "habuilds" ? "true" : "false");
           if (btnFoodP) btnFoodP.setAttribute("aria-pressed", mode === "food" ? "true" : "false");
           if (btnSevenP) btnSevenP.setAttribute("aria-pressed", mode === "seven" ? "true" : "false");
-          var vi = VIEW_ORDER.indexOf(mode);
-          navPrevLabel.textContent = VIEW_NAMES[VIEW_ORDER[(vi + VIEW_ORDER.length - 1) % VIEW_ORDER.length]];
-          navNextLabel.textContent = VIEW_NAMES[VIEW_ORDER[(vi + 1) % VIEW_ORDER.length]];
+          var vOrder = viewOrderFor(now);
+          var vi = vOrder.indexOf(mode);
+          if (vi < 0) vi = 0;
+          navPrevLabel.textContent = VIEW_NAMES[vOrder[(vi + vOrder.length - 1) % vOrder.length]];
+          navNextLabel.textContent = VIEW_NAMES[vOrder[(vi + 1) % vOrder.length]];
           var cp = mode === "peak" ? currentPeakName(now) : null;
           for (var i = 0; i < cards.length; i++) {
             cards[i].classList.toggle("current", cards[i].getAttribute("data-peak") === cp);
@@ -4667,6 +4896,7 @@
           updateRotInd();
         }
         function setOverride(mode) {
+          if (isPostLaunch(new Date()) && (mode === "haprep" || mode === "homealonepic")) return;
           override = mode;
           overrideStamp = autoMode(new Date());
           applyMode(mode, new Date());
@@ -4694,9 +4924,11 @@
            way; the choice is a manual override, so it holds until the next
            peak window change or a reload, exactly like the toggle buttons. */
         function cycleView(dir) {
+          var order = viewOrderFor(new Date());
           var cur = appliedMode || autoMode(new Date());
-          var i = VIEW_ORDER.indexOf(cur);
-          var next = VIEW_ORDER[(i + dir + VIEW_ORDER.length) % VIEW_ORDER.length];
+          var i = order.indexOf(cur);
+          if (i < 0) i = 0;
+          var next = order[(i + dir + order.length) % order.length];
           setOverride(next);
         }
         navPrev.addEventListener("click", function () { cycleView(-1); });
@@ -4733,24 +4965,71 @@
             prevAuto = am;
             rotView = "off";
             rotSince = now.getTime();
+            peakSince = null;
+            celebBreakId = -1;
           }
           if (override && overrideStamp !== am) override = null; // window changed: auto takes back over
+          if (override && isPostLaunch(now) && (override === "haprep" || override === "homealonepic")) override = null; // views removed from Dec 1 onward
           var mode;
+          celebActiveNow = false;
           if (override) {
             mode = override; // manual choice: rotation paused, hold this view
           } else if (am === "peak") {
-            mode = "peak"; // peak windows own the screen, no rotation
+            if (isLaunchDay(now) || isPreLaunchDay(now)) {
+              /* Celebration breaks (Nov 30 + Dec 1 only). Dec 1: Peak Mode
+                 runs 240 seconds, then breaks for the Home Alone video for
+                 60 seconds, repeating until the peak window ends; if the
+                 last closed hour was all green, the break opens with the
+                 10-second touchdown celebration, then the video plays the
+                 remaining ~50s. Nov 30 (no video yet): Peak Mode runs 240
+                 seconds, then breaks for the celebration ALONE for 10
+                 seconds on a 250-second cycle — and only while the last
+                 closed hour is all green; otherwise no break at all. */
+              if (peakSince === null) peakSince = now.getTime();
+              var cycLen = isLaunchDay(now) ? 300000 : 250000;
+              var peakMs = now.getTime() - peakSince;
+              var peakCycle = Math.floor(peakMs / cycLen);
+              var peakPhase = peakMs % cycLen;
+              if (isLaunchDay(now)) {
+                mode = peakPhase >= 240000 ? "havideo" : "peak";
+                if (mode === "havideo") {
+                  if (celebBreakId !== peakCycle) {
+                    celebBreakId = peakCycle;
+                    celebAllGreen = lastClosedHourAllGreen(now);
+                  }
+                  celebActiveNow = celebAllGreen && peakPhase < 250000;
+                }
+              } else {
+                mode = "peak";
+                if (peakPhase >= 240000) {
+                  if (celebBreakId !== peakCycle) {
+                    celebBreakId = peakCycle;
+                    celebAllGreen = lastClosedHourAllGreen(now);
+                  }
+                  celebActiveNow = celebAllGreen;
+                }
+              }
+            } else {
+              peakSince = null;
+              celebBreakId = -1;
+              mode = "peak"; // peak windows own the screen, no rotation
+            }
           } else {
+            peakSince = null;
+            celebBreakId = -1;
+            var order = rotOrderFor(now);
+            if (order.indexOf(rotView) < 0) { rotView = "off"; rotSince = now.getTime(); }
             if (now.getTime() - rotSince >= (ROT_DURATIONS[rotView] || 30000)) {
-              var ri = ROT_ORDER.indexOf(rotView);
+              var ri = order.indexOf(rotView);
               if (ri < 0) ri = 0;
-              rotView = ROT_ORDER[(ri + 1) % ROT_ORDER.length];
+              rotView = order[(ri + 1) % order.length];
               rotSince = now.getTime();
             }
             mode = rotView;
           }
           if (mode !== appliedMode || mode === "peak") applyMode(mode, now);
           else updateRotInd();
+          syncCeleb();
         }
         tick();
         setInterval(tick, 1000);
