@@ -26,6 +26,9 @@
     <title>Live Big Board</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.youtube.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
@@ -3267,16 +3270,16 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
     }
     /* Home header (no view class active): the translucent night bar. */
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) header {
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.habuilds-on) header {
       background-color: rgba(6, 13, 24, .55);
       color: #f2f7fc;
     }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) .clock-time { color: #bcd2e8; }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.haprep-on):not(.habuilds-on) .clock-date { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.habuilds-on) .clock-time { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.homealone-on):not(.homealonepic-on):not(.havideo-on):not(.habuilds-on) .clock-date { color: #bcd2e8; }
     /* Other pages' shared header: navy gradient under the candy trim. */
     .board.promo-on header, .board.seven-on header, .board.food-on header,
     .board.homealone-on header, .board.homealonepic-on header, .board.havideo-on header,
-    .board.haprep-on header, .board.habuilds-on header {
+    .board.habuilds-on header {
       background-image: repeating-linear-gradient(45deg, #c62828 0 24px, #ffffff 24px 48px), linear-gradient(180deg, #12263f, #0a1728);
       background-size: 100% 16px, 100% 100%; background-position: top left, top left; background-repeat: no-repeat, no-repeat;
       background-color: transparent;
@@ -3728,31 +3731,29 @@
     .board.peak-on .pg-row .c-val.upnext-label::before { content: none; display: none; }
   </style>
   <style>
-    /* ===== HOME ALONE PREP + BUILDS views (Nov 30): two separate full-screen
-       pages added to the rotation in place of the single Home Alone guide
-       slot. Content is the manager board's Prep Day Checklist and Box Build
-       & McFlurry Build pages, restyled to the board: navy card heads with
-       blue trim, white panels, board type. Display only — the checklist
-       boxes are printed squares, not inputs. ===== */
-    .haprep-view, .habuilds-view { display: none; }
-    .board.haprep-on .haprep-view, .board.habuilds-on .habuilds-view {
+    /* ===== HOME ALONE BUILDS view (Nov 30): full-screen page in the
+       rotation. Content is the manager board's Box Build & McFlurry Build
+       page, restyled to the board: navy card heads with blue trim, white
+       panels, board type. (The companion Prep Checklist view was removed
+       entirely on Nov 30 at Brad's direction — crew is prepped.) ===== */
+    .habuilds-view { display: none; }
+    .board.habuilds-on .habuilds-view {
       display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0;
       margin: 2px 110px 0; gap: 8px;
     }
-    .board.haprep-on main, .board.haprep-on .wins, .board.haprep-on footer,
     .board.habuilds-on main, .board.habuilds-on .wins, .board.habuilds-on footer { display: none; }
-    .board.haprep-on > .totals-sec, .board.habuilds-on > .totals-sec { display: none; }
-    html:not(.stacked) .board.haprep-on .haprep-view, html:not(.stacked) .board.habuilds-on .habuilds-view { margin-left: 148px; margin-right: 148px; }
-    html:not(.stacked) .board.haprep-on header, html:not(.stacked) .board.habuilds-on header { margin: 0 148px; }
-    html:not(.stacked) .board.haprep-on .lights, html:not(.stacked) .board.habuilds-on .lights { margin: 0 148px; }
-    .board.haprep-on .lights, .board.habuilds-on .lights { display: none; }
-    .board.haprep-on, .board.habuilds-on { padding-bottom: 24px; }
-    .board.haprep-on header, .board.habuilds-on header { padding: 1px 40px; }
-    .board.haprep-on .brand h1, .board.habuilds-on .brand h1 { font-size: 34px; }
-    .board.haprep-on .clock-time, .board.habuilds-on .clock-time { font-size: 34px; }
-    .board.haprep-on .clock-date, .board.habuilds-on .clock-date { font-size: 24px; margin-top: 1px; }
-    .board.haprep-on .clock, .board.habuilds-on .clock { display: flex; align-items: baseline; gap: 16px; }
-    .board.haprep-on .clock-date, .board.habuilds-on .clock-date { margin-top: 0; }
+    .board.habuilds-on > .totals-sec { display: none; }
+    html:not(.stacked) .board.habuilds-on .habuilds-view { margin-left: 148px; margin-right: 148px; }
+    html:not(.stacked) .board.habuilds-on header { margin: 0 148px; }
+    html:not(.stacked) .board.habuilds-on .lights { margin: 0 148px; }
+    .board.habuilds-on .lights { display: none; }
+    .board.habuilds-on { padding-bottom: 24px; }
+    .board.habuilds-on header { padding: 1px 40px; }
+    .board.habuilds-on .brand h1 { font-size: 34px; }
+    .board.habuilds-on .clock-time { font-size: 34px; }
+    .board.habuilds-on .clock-date { font-size: 24px; margin-top: 1px; }
+    .board.habuilds-on .clock { display: flex; align-items: baseline; gap: 16px; }
+    .board.habuilds-on .clock-date { margin-top: 0; }
 
     .hap-head {
       flex: 0 0 auto; color: #fff; border-bottom: 4px solid #0077E6;
@@ -3774,21 +3775,6 @@
     .hap-card-head { background: #12263F; color: #fff; border-bottom: 3px solid #0077E6; font-family: "Barlow Condensed","Barlow",sans-serif; font-weight: 700; font-size: 28px; letter-spacing: 0.07em; text-transform: uppercase; line-height: 1.1; padding: 5px 18px 6px; flex: 0 0 auto; }
     .hap-card-head .hap-head-note { font-family: "Barlow",sans-serif; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: #9FB3C8; }
 
-    /* Prep layout: Crew Briefing fills the right column; the other three
-       sections stack on the left. */
-    .hap-grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .hap-stack { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-    .hap-stack .hap-card { flex: 0 0 auto; }
-    .hap-stack .hap-card.grow { flex: 1 1 auto; }
-    ul.hap-checks { list-style: none; margin: 0; padding: 4px 18px 8px; display: flex; flex-direction: column; justify-content: space-evenly; flex: 1 1 auto; }
-    ul.hap-checks li { display: flex; gap: 14px; align-items: flex-start; padding: 5px 0; }
-    ul.hap-checks li + li { border-top: 1px solid #eef2f6; }
-    .hap-box { flex: 0 0 auto; width: 26px; height: 26px; margin-top: 4px; border: 3px solid #12263F; border-radius: 5px; background: #fff; }
-    .hap-item { font-size: 25px; line-height: 1.16; font-weight: 600; color: #17202B; }
-    .hap-item strong { color: #12263F; }
-    .hap-sub { display: block; font-size: 22px; line-height: 1.16; font-weight: 500; color: #5a6b7f; margin-top: 1px; }
-    .hap-note { flex: 0 0 auto; margin: 0; background: #fff8e1; border: 2px solid #ecd27a; border-radius: 10px; padding: 7px 20px; font-size: 24px; line-height: 1.15; color: #17202B; text-align: center; }
-    .hap-note strong { color: #12263F; }
 
     /* Builds layout: two box cards on top, McFlurry + side notes below. */
     .hab-boxes { flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -3823,18 +3809,16 @@
     ul.hab-know li { font-size: 24px; line-height: 1.16; color: #17202B; padding: 3px 0; }
     ul.hab-know li strong { color: #12263F; }
 
-    .stacked .haprep-view, .stacked .habuilds-view { margin: 10px 14px 0; }
-    .stacked .board.haprep-on .haprep-view, .stacked .board.habuilds-on .habuilds-view { margin: 10px 14px 0; }
+    .stacked .habuilds-view { margin: 10px 14px 0; }
+    .stacked .board.habuilds-on .habuilds-view { margin: 10px 14px 0; }
     .stacked .hap-head { flex-wrap: wrap; }
     .stacked .hap-head h2 { font-size: 38px; white-space: normal; }
     .stacked .hap-head p { white-space: normal; }
     .stacked .hap-head-text { flex-wrap: wrap; }
-    .stacked .hap-grid, .stacked .hab-boxes, .stacked .hab-lower { grid-template-columns: 1fr; }
+    .stacked .hab-boxes, .stacked .hab-lower { grid-template-columns: 1fr; }
     .stacked .hab-body { flex-direction: column; }
     .stacked .hab-photo-col { flex: 0 0 auto; }
     .stacked .hab-photo { height: 320px; flex: none; }
-    .stacked .hap-item { font-size: 22px; }
-    .stacked .hap-sub { font-size: 20px; }
 
     /* Builds fit pass (Nov 30): the two box cards plus the full LTO
        McFlurry section overflowed the fixed 1080px canvas and the
@@ -3874,6 +3858,30 @@
     .habuilds-view ul.hab-know li { font-size: 19px; line-height: 1.13; padding-top: 2px; padding-bottom: 2px; }
     .stacked .habuilds-view .hab-photo-col { flex-basis: auto; }
     .stacked .habuilds-view .hab-flurry-cols { grid-template-columns: 1fr; }
+  </style>
+  <style>
+    /* ===== SNOW: PLAIN WHITE ON EVERY VIEW (Nov 30 fix) =====
+       Brad reported the flakes still rendered BLACK on the TV even after
+       the earlier white pass. The old flake paint was a multi-stop radial
+       gradient (white core, pale icy-blue rim at 85-95% opacity) plus a
+       two-layer colored box-shadow: on the kitchen stick's older WebView
+       that gradient/shadow stack is exactly what can mis-render dark,
+       and over the pale panels (Peak hour panels, Builds cards, Food
+       Cost poster) only the bluish rim and shadow ever showed, reading
+       as dark specks. This block is last in the head and wins over every
+       earlier snow rule on EVERY view (Home, 6-to-10, Peak Mode / Game
+       Time, Meal Builds, video, Promotions, Food Cost): each flake is
+       now one flat solid white disc, no gradient, no colored rim, with
+       only a white glow. color-scheme: light only additionally stops
+       Android force-dark from inverting the white flakes to black. */
+    :root { color-scheme: light only; }
+    #board .snow { z-index: 90; }
+    #board .snow span {
+      background: #ffffff !important;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9) !important;
+    }
   </style>
 </head>
   <body>
@@ -3932,7 +3940,6 @@
             <button type="button" id="btnPromoP">Promotions</button>
             <button type="button" id="btnHomeAloneP">Home Alone Meal</button>
             <button type="button" id="btnHomeAlonePicP">Home Alone Picture</button>
-            <button type="button" id="btnHaprepP">Prep Checklist</button>
             <button type="button" id="btnHabuildsP">Box Builds</button>
             <button type="button" id="btnFoodP">Food Cost</button>
             <button type="button" id="btnSevenP">6 to 10</button>
@@ -3959,7 +3966,6 @@
                 <button type="button" id="btnPromo">Promotions</button>
                 <button type="button" id="btnHomeAlone">Home Alone Meal</button>
                 <button type="button" id="btnHomeAlonePic">Home Alone Picture</button>
-                <button type="button" id="btnHaprep">Prep Checklist</button>
                 <button type="button" id="btnHabuilds">Box Builds</button>
                 <button type="button" id="btnFood">Food Cost</button>
                 <button type="button" id="btnSeven">6 to 10</button>
@@ -4047,17 +4053,17 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE</div>
-                <div class="t-value">109<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">110<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">45<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">43<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS</div>
-                <div class="t-value">40<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">41<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
               <div class="total-tile">
@@ -4285,57 +4291,6 @@
           </div>
         </div>
 
-        <section class="haprep-view" aria-label="Home Alone Meal Prep Day Checklist">
-          <div class="hap-head">
-            <div class="hap-head-text">
-              <h2>Home Alone Meal &mdash; Prep Checklist</h2>
-              <p>Prep Day &middot; Today is prep day. We start selling tomorrow.</p>
-            </div>
-            <span class="hap-chip">Launch: Tuesday, December 1</span>
-          </div>
-
-          <div class="hap-grid">
-            <div class="hap-stack">
-              <div class="hap-card grow">
-                <div class="hap-card-head">Stock the Floor <span class="hap-head-note">by end of day today</span></div>
-                <ul class="hap-checks">
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Promotional products stocked on the floor</span></li>
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Promotional packaging stocked on the floor<span class="hap-sub">Both Bundle Boxes: breakfast and rest-of-day</span></span></li>
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Collectibles (blind boxes) on hand and ready<span class="hap-sub">4 designs, packed randomly. Crew cannot know or promise a design.</span></span></li>
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">LTO items ready: McShaker seasoning packets, McNugget Sauce Cups, McFlurry toppings (hot fudge, Oreo, M&amp;M&rsquo;s)</span></li>
-                </ul>
-              </div>
-              <div class="hap-card">
-                <div class="hap-card-head">Pre-Stage</div>
-                <ul class="hap-checks">
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">McShaker bags pre-staged with 1 seasoning packet inside each bag<span class="hap-sub">Rest-of-day Holiday Meals only</span></span></li>
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">POS check: Holiday Meal keys are live, and Holiday Meals stay in Product Outage until Dec 1</span></li>
-                </ul>
-              </div>
-              <div class="hap-card">
-                <div class="hap-card-head">Before Close Tonight</div>
-                <ul class="hap-checks">
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Floor re-checked: promo product, packaging, and collectibles still stocked for the morning</span></li>
-                  <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Opening team tomorrow knows it is launch day and where everything is staged</span></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="hap-card">
-              <div class="hap-card-head">Crew Briefing</div>
-              <ul class="hap-checks">
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Every order taker knows the ask: &ldquo;Will that be a Holiday Meal?&rdquo;<span class="hap-sub">Ring meals as Holiday Meals. Guests can choose ANY EVM entr&eacute;e.</span></span></li>
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Box build reviewed with the team<span class="hap-sub">Collectible bottom right, placed vertically. 3 napkins and any requested sauce. Entr&eacute;e top left. Hash Brown (breakfast) or fries (rest-of-day) bottom left. Presenter verifies the box, then closes it. The box stays open until verified.</span></span></li>
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">Breakfast exclusions covered: Hotcakes, Big Breakfast, and Gravy Biscuit platters are NOT part of the Breakfast Bundle Box</span></li>
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">McShaker Fries rules covered<span class="hap-sub">Cannot be added to a standard meal: Holiday Meal or &agrave; la carte only. Use 2 fry scoops. They will NOT show on the fry station eProduction monitor, watch for them on pick tickets.</span></span></li>
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">McNugget Sauce Cup rule covered: NOT automatic<span class="hap-sub">It is a sauce option with McNuggets or McCrispy Strips, or &agrave; la carte.</span></span></li>
-                <li><span class="hap-box" aria-hidden="true"></span><span class="hap-item">LTO McFlurry build reviewed (Mini and Regular)<span class="hap-sub">Fill soft serve to an inch above the fill line, tap twice. Hot fudge 1 pump. Oreo: Regular 3 slides, Mini 2. M&amp;M&rsquo;s 1 slide. Blend: Regular 5&ndash;8 seconds, Mini 3+ seconds. Close flaps, serve with a wrapped spoon.</span></span></li>
-              </ul>
-            </div>
-          </div>
-
-          <p class="hap-note"><strong>Builds:</strong> step-by-step box build and McFlurry build are on the Box Build &amp; McFlurry Build page, next in this rotation.</p>
-        </section>
 
         <section class="habuilds-view" aria-label="Home Alone Meal Box Build and McFlurry Build">
           <div class="hap-head">
@@ -4534,17 +4489,17 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE</div>
-                <div class="t-value">109<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">110<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">45<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">43<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS</div>
-                <div class="t-value">40<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">41<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
               <div class="total-tile">
@@ -4554,7 +4509,7 @@
               </div>
               <div class="total-tile">
                 <div class="t-label">All Net +/&minus; %</div>
-                <div class="t-value val-bad">-2.09%</div>
+                <div class="t-value val-bad">-2.24%</div>
               </div>
             </div>
           </section>
@@ -4569,7 +4524,7 @@
             <div class="seven-row"><span class="c-hour">11 AM&ndash;12 PM</span><span class="c-val">95<span class="mark ok">&#10003;</span></span><span class="c-val">39<span class="mark ok">&#10003;</span></span><span class="c-val">26<span class="mark ok">&#10003;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-25.89%</span><span class="c-val">$31.39</span></div>
             <div class="seven-row"><span class="c-hour">12&ndash;1 PM</span><span class="c-val">95<span class="mark ok">&#10003;</span></span><span class="c-val">33<span class="mark ok">&#10003;</span></span><span class="c-val">38<span class="mark ok">&#10003;</span></span><span class="c-val">100%<span class="mark ok">&#10003;</span></span><span class="c-val val-good">11.12%</span><span class="c-val">$40.70</span></div>
             <div class="seven-row"><span class="c-hour">1&ndash;2 PM</span><span class="c-val">105<span class="mark ok">&#10003;</span></span><span class="c-val">21<span class="mark ok">&#10003;</span></span><span class="c-val">49<span class="mark ok">&#10003;</span></span><span class="c-val">100%<span class="mark ok">&#10003;</span></span><span class="c-val val-good">47.28%</span><span class="c-val">$44.60</span></div>
-            <div class="seven-row inprogress"><span class="c-hour">2&ndash;3 PM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row inprogress"><span class="c-hour">2&ndash;3 PM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val">122<span class="mark ok">&#10003;</span></span><span class="c-val">18<span class="mark ok">&#10003;</span></span><span class="c-val">73<span class="mark bad">&#10007;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-good">35.63%</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">3&ndash;4 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">4&ndash;5 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">5&ndash;6 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
@@ -4577,7 +4532,7 @@
             <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">109<span class="mark ok">&#10003;</span></span><span class="c-val">45<span class="mark ok">&#10003;</span></span><span class="c-val">40<span class="mark ok">&#10003;</span></span><span class="c-val">87.50%<span class="mark ok">&#10003;</span></span><span class="c-val val-bad">-2.09%</span><span class="c-val rmhc-total">$44.60</span></div>
+            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">110<span class="mark ok">&#10003;</span></span><span class="c-val">43<span class="mark ok">&#10003;</span></span><span class="c-val">41<span class="mark ok">&#10003;</span></span><span class="c-val">87.50%<span class="mark ok">&#10003;</span></span><span class="c-val val-bad">-2.24%</span><span class="c-val rmhc-total">$44.60</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
             <div class="seven-rmhc-main">
@@ -4602,7 +4557,6 @@
         var btnPromo = document.getElementById("btnPromo");
         var btnHomeAlone = document.getElementById("btnHomeAlone");
         var btnHomeAlonePic = document.getElementById("btnHomeAlonePic");
-        var btnHaprep = document.getElementById("btnHaprep");
         var btnHabuilds = document.getElementById("btnHabuilds");
         var btnFood = document.getElementById("btnFood");
         var btnSeven = document.getElementById("btnSeven");
@@ -4611,7 +4565,6 @@
         var btnPromoP = document.getElementById("btnPromoP");
         var btnHomeAloneP = document.getElementById("btnHomeAloneP");
         var btnHomeAlonePicP = document.getElementById("btnHomeAlonePicP");
-        var btnHaprepP = document.getElementById("btnHaprepP");
         var btnHabuildsP = document.getElementById("btnHabuildsP");
         var btnFoodP = document.getElementById("btnFoodP");
         var btnSevenP = document.getElementById("btnSevenP");
@@ -4621,6 +4574,75 @@
         var navNextLabel = document.getElementById("navNextLabel");
         var haVideoFrame = document.getElementById("haVideoFrame");
         var HA_VIDEO_URL = "https://www.youtube-nocookie.com/embed/A4c6TvOxSko?autoplay=1&mute=1&controls=0&rel=0&playsinline=1&modestbranding=1";
+        var HA_VIDEO_ID = "A4c6TvOxSko";
+        /* Warm video player (Nov 30 fix for the laggy first AND second
+           plays): the YouTube player is created once, as soon as this
+           script runs, while an earlier view is still on screen. It loads
+           the ad muted and plays the first few seconds hidden so the
+           stream is genuinely buffered, then parks paused at 0 — fully
+           warm. Entering the video view then just seeks to 0 and plays
+           the warm player: no cold start, no reload from zero. Leaving
+           the view pauses the player but NEVER unloads it, so every
+           later play is instant too, in the off-peak rotation and in
+           Peak Mode video breaks alike. If the YouTube API cannot load
+           (offline stick, blocked CDN), haVideoPlay / haVideoPause fall
+           back to the plain iframe-src behavior the board used before. */
+        var haPlayer = null;
+        var haPlayerReady = false;
+        var haVideoStarted = false;
+        function haVideoPlay() {
+          if (haPlayerReady && haPlayer) {
+            try { haPlayer.mute(); haPlayer.seekTo(0, true); haPlayer.playVideo(); } catch (e) {}
+          } else {
+            var f = document.getElementById("haVideoFrame");
+            if (f) { try { f.setAttribute("src", HA_VIDEO_URL); } catch (e) {} }
+          }
+        }
+        function haVideoPause() {
+          if (haPlayerReady && haPlayer) {
+            try { haPlayer.pauseVideo(); } catch (e) {}
+          } else {
+            var f = document.getElementById("haVideoFrame");
+            if (f && f.getAttribute("src")) f.removeAttribute("src");
+          }
+        }
+        function haPreload() {
+          if (!haPlayerReady || !haPlayer) return;
+          try {
+            haPlayer.mute();
+            haPlayer.loadVideoById(HA_VIDEO_ID);
+          } catch (e) { return; }
+          setTimeout(function () {
+            if (appliedMode !== "havideo" && haPlayerReady && haPlayer) {
+              try { haPlayer.pauseVideo(); haPlayer.seekTo(0, true); } catch (e) {}
+            }
+          }, 4500);
+        }
+        window.onYouTubeIframeAPIReady = function () {
+          try {
+            haPlayer = new YT.Player("haVideoFrame", {
+              host: "https://www.youtube-nocookie.com",
+              videoId: HA_VIDEO_ID,
+              playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1, modestbranding: 1 },
+              events: {
+                onReady: function () {
+                  haPlayerReady = true;
+                  haPreload();
+                }
+              }
+            });
+          } catch (e) {}
+        };
+        (function () {
+          try {
+            var tag = document.createElement("script");
+            tag.src = "https://www.youtube.com/iframe_api";
+            tag.async = true;
+            var firstScript = document.getElementsByTagName("script")[0];
+            if (firstScript && firstScript.parentNode) firstScript.parentNode.insertBefore(tag, firstScript);
+            else document.head.appendChild(tag);
+          } catch (e) {}
+        })();
         var haCeleb = document.getElementById("haCeleb");
         var haCelebConfetti = document.getElementById("haCelebConfetti");
         var celebBreakId = -1;    // peak-cycle index the celebration state belongs to
@@ -4664,15 +4686,14 @@
         var overrideStamp = null; // auto mode at the moment the override was set
         var appliedMode = null;
         /* Auto-rotation (signage): outside peak windows, the rotation runs
-           Home, the DAR (6 to 10), the Home Alone Prep Checklist, and the
-           Box Build & McFlurry Build page — Promotions, the Home Alone
-           Meal guide, the Home Alone Picture, and Food Cost are out of
-           the swap (manual buttons / arrows only), and Game Time still
-           owns the screen during peak windows. Per-view dwell: Home and
-           DAR 30 seconds each; the Prep Checklist and the Box Builds page
-           hold for a full 60 seconds each — see ROT_DURATIONS. Any manual
-           choice sets an override, which pauses rotation until the next
-           peak-window change or a reload. */
+           Home, the DAR (6 to 10), and the Box Build & McFlurry Build
+           page — Promotions, the Home Alone Meal guide, the Home Alone
+           Picture, and Food Cost are out of the swap (manual buttons /
+           arrows only), and Game Time still owns the screen during peak
+           windows. Per-view dwell: Home and DAR 30 seconds each; the Box
+           Builds page holds for a full 60 seconds — see ROT_DURATIONS.
+           Any manual choice sets an override, which pauses rotation until
+           the next peak-window change or a reload. */
         var rotView = "off";        // view the rotation is currently showing
         var rotSince = Date.now();  // when the current rotation view started
         var prevAuto = null;        // last seen auto mode, to spot window changes
@@ -4683,19 +4704,19 @@
           rotInd.textContent = paused ? "Auto-rotate: Paused" : "Auto-rotate: On";
           rotInd.classList.toggle("paused", paused);
         }
-        var VIEW_ORDER = ["off", "seven", "haprep", "habuilds", "promo", "homealone", "homealonepic", "havideo", "food", "peak"];
-        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", homealone: "Home Alone Meal", homealonepic: "Home Alone Picture", havideo: "Home Alone Video", haprep: "Prep Checklist", habuilds: "Box Builds", food: "Food Cost", seven: "6 to 10", peak: "Peak" };
-        var ROT_ORDER = ["off", "seven", "haprep", "habuilds"];
-        var ROT_DURATIONS = { off: 30000, seven: 30000, haprep: 60000, habuilds: 60000, havideo: 60000 };
+        var VIEW_ORDER = ["off", "seven", "habuilds", "promo", "homealone", "homealonepic", "havideo", "food", "peak"];
+        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", homealone: "Home Alone Meal", homealonepic: "Home Alone Picture", havideo: "Home Alone Video", habuilds: "Box Builds", food: "Food Cost", seven: "6 to 10", peak: "Peak" };
+        var ROT_ORDER = ["off", "seven", "habuilds"];
+        var ROT_DURATIONS = { off: 30000, seven: 30000, habuilds: 60000, havideo: 60000 };
         /* Launch lineup (Mon Nov 30 preview + Tue Dec 1, 2026 launch day,
            local/board time): the rotation is exactly Home, the Home Alone
            video, Box Builds, and the DAR (6 to 10) — and during peak
            windows Peak Mode breaks for the video for 60 seconds in every
-           300-second cycle (240s Peak + 60s video). From Dec 1 onward the
-           Prep Checklist and the Home Alone countdown picture views are
-           gone from the board entirely (out of VIEW_ORDER, nav, and the
-           DOM); after launch day the rotation settles to Home, DAR, and
-           Box Builds with no video. */
+           300-second cycle (240s Peak + 60s video). The Prep Checklist
+           view was removed from the board entirely on Nov 30; from Dec 1
+           onward the Home Alone countdown picture view is likewise gone
+           (out of VIEW_ORDER, nav, and the DOM); after launch day the
+           rotation settles to Home, DAR, and Box Builds with no video. */
         var ROT_ORDER_LAUNCH = ["off", "havideo", "habuilds", "seven"];
         var ROT_ORDER_POST = ["off", "seven", "habuilds"];
         var peakSince = null; // start of the current auto Peak window (Nov 30 + Dec 1 video-break cycle)
@@ -4715,7 +4736,7 @@
         }
         function viewOrderFor(d) {
           if (!isPostLaunch(d)) return VIEW_ORDER;
-          return VIEW_ORDER.filter(function (v) { return v !== "haprep" && v !== "homealonepic"; });
+          return VIEW_ORDER.filter(function (v) { return v !== "homealonepic"; });
         }
         /* All-green check for the touchdown celebration: the most recently
            CLOSED hour row in the current peak's card counts only when all
@@ -4761,9 +4782,10 @@
         }
         /* Keeps the celebration overlay and the delayed video start in sync
            with the break state computed in tick(): while the celebration is
-           in its 20-second window the overlay shows and the iframe stays
-           unloaded; the moment it ends, the overlay hides and the video
-           src is set so the ad plays for the rest of the break. */
+           in its 20-second window the overlay shows and the preloaded video
+           stays paused at 0; the moment it ends, the overlay hides and the
+           warm player starts the ad from the beginning for the rest of the
+           break — buffered already, so it starts instantly. */
         function syncCeleb() {
           if (!haCeleb) return;
           var show = celebActiveNow && (appliedMode === "havideo" || appliedMode === "peak");
@@ -4772,8 +4794,9 @@
             celebPopulatedFor = celebBreakId;
             buildCelebConfetti();
           }
-          if (appliedMode === "havideo" && !celebActiveNow && haVideoFrame && !haVideoFrame.getAttribute("src")) {
-            haVideoFrame.setAttribute("src", HA_VIDEO_URL);
+          if (appliedMode === "havideo" && !celebActiveNow && !haVideoStarted) {
+            haVideoStarted = true;
+            haVideoPlay();
           }
         }
 
@@ -4790,32 +4813,36 @@
           return null;
         }
         function applyMode(mode, now) {
+          var prevAppliedMode = appliedMode;
           appliedMode = mode;
-          /* From Dec 1, 2026 onward the Prep Checklist and countdown
-             picture views are removed from the board entirely: their
-             sections leave the DOM and their view buttons are hidden, so
-             nothing can render or navigate to them. Before Dec 1 this
-             block never runs and both views behave exactly as today. */
+          /* From Dec 1, 2026 onward the countdown picture view is
+             removed from the board entirely: its section leaves the DOM
+             and its view buttons are hidden, so nothing can render or
+             navigate to it. Before Dec 1 this block never runs and the
+             view behaves exactly as today. (The Prep Checklist view was
+             already removed outright on Nov 30.) */
           if (isPostLaunch(now)) {
-            var hpSec = document.querySelector(".haprep-view");
-            if (hpSec) hpSec.parentNode.removeChild(hpSec);
             var picSec = document.querySelector(".homealonepic-view");
             if (picSec) picSec.parentNode.removeChild(picSec);
-            if (btnHaprep) btnHaprep.style.display = "none";
             if (btnHomeAlonePic) btnHomeAlonePic.style.display = "none";
-            if (btnHaprepP) btnHaprepP.style.display = "none";
             if (btnHomeAlonePicP) btnHomeAlonePicP.style.display = "none";
           }
-          /* Home Alone video: the YouTube iframe loads only while the
-             video view is on screen (muted autoplay), and its src is
-             cleared the moment the board leaves the view so it never
-             keeps streaming in the background. */
-          if (haVideoFrame) {
-            if (mode === "havideo" && !celebActiveNow) {
-              if (haVideoFrame.getAttribute("src") !== HA_VIDEO_URL) haVideoFrame.setAttribute("src", HA_VIDEO_URL);
-            } else if (mode !== "havideo" && haVideoFrame.getAttribute("src")) {
-              haVideoFrame.removeAttribute("src");
+          /* Home Alone video: the player is preloaded and kept warm (see
+             the warm-player block beside HA_VIDEO_URL), so entering the
+             view just starts the already-buffered ad from 0 — no cold
+             load. During the touchdown celebration the warm player stays
+             paused and syncCeleb() starts it the moment the celebration
+             ends. Leaving the view pauses the player but never unloads
+             it, so the next play is instant too. */
+          if (mode === "havideo") {
+            if (prevAppliedMode !== "havideo") haVideoStarted = false;
+            if (!celebActiveNow && !haVideoStarted) {
+              haVideoStarted = true;
+              haVideoPlay();
             }
+          } else if (prevAppliedMode === "havideo") {
+            haVideoStarted = false;
+            haVideoPause();
           }
           /* Running totals: in Peak Mode the strip sits directly under the
              Game Time banner (moved out of main, right after the alarm);
@@ -4835,8 +4862,6 @@
           root.classList.toggle("homealonepic-on", mode === "homealonepic");
           board.classList.toggle("havideo-on", mode === "havideo");
           root.classList.toggle("havideo-on", mode === "havideo");
-          board.classList.toggle("haprep-on", mode === "haprep");
-          root.classList.toggle("haprep-on", mode === "haprep");
           board.classList.toggle("habuilds-on", mode === "habuilds");
           root.classList.toggle("habuilds-on", mode === "habuilds");
           board.classList.toggle("food-on", mode === "food");
@@ -4848,7 +4873,6 @@
           btnPromo.classList.toggle("active", mode === "promo");
           if (btnHomeAlone) btnHomeAlone.classList.toggle("active", mode === "homealone");
           if (btnHomeAlonePic) btnHomeAlonePic.classList.toggle("active", mode === "homealonepic");
-          if (btnHaprep) btnHaprep.classList.toggle("active", mode === "haprep");
           if (btnHabuilds) btnHabuilds.classList.toggle("active", mode === "habuilds");
           if (btnFood) btnFood.classList.toggle("active", mode === "food");
           if (btnSeven) btnSeven.classList.toggle("active", mode === "seven");
@@ -4857,7 +4881,6 @@
           btnPromo.setAttribute("aria-pressed", mode === "promo" ? "true" : "false");
           if (btnHomeAlone) btnHomeAlone.setAttribute("aria-pressed", mode === "homealone" ? "true" : "false");
           if (btnHomeAlonePic) btnHomeAlonePic.setAttribute("aria-pressed", mode === "homealonepic" ? "true" : "false");
-          if (btnHaprep) btnHaprep.setAttribute("aria-pressed", mode === "haprep" ? "true" : "false");
           if (btnHabuilds) btnHabuilds.setAttribute("aria-pressed", mode === "habuilds" ? "true" : "false");
           if (btnFood) btnFood.setAttribute("aria-pressed", mode === "food" ? "true" : "false");
           if (btnSeven) btnSeven.setAttribute("aria-pressed", mode === "seven" ? "true" : "false");
@@ -4866,7 +4889,6 @@
           btnPromoP.classList.toggle("active", mode === "promo");
           if (btnHomeAloneP) btnHomeAloneP.classList.toggle("active", mode === "homealone");
           if (btnHomeAlonePicP) btnHomeAlonePicP.classList.toggle("active", mode === "homealonepic");
-          if (btnHaprepP) btnHaprepP.classList.toggle("active", mode === "haprep");
           if (btnHabuildsP) btnHabuildsP.classList.toggle("active", mode === "habuilds");
           if (btnFoodP) btnFoodP.classList.toggle("active", mode === "food");
           if (btnSevenP) btnSevenP.classList.toggle("active", mode === "seven");
@@ -4875,7 +4897,6 @@
           btnPromoP.setAttribute("aria-pressed", mode === "promo" ? "true" : "false");
           if (btnHomeAloneP) btnHomeAloneP.setAttribute("aria-pressed", mode === "homealone" ? "true" : "false");
           if (btnHomeAlonePicP) btnHomeAlonePicP.setAttribute("aria-pressed", mode === "homealonepic" ? "true" : "false");
-          if (btnHaprepP) btnHaprepP.setAttribute("aria-pressed", mode === "haprep" ? "true" : "false");
           if (btnHabuildsP) btnHabuildsP.setAttribute("aria-pressed", mode === "habuilds" ? "true" : "false");
           if (btnFoodP) btnFoodP.setAttribute("aria-pressed", mode === "food" ? "true" : "false");
           if (btnSevenP) btnSevenP.setAttribute("aria-pressed", mode === "seven" ? "true" : "false");
@@ -4897,7 +4918,7 @@
           updateRotInd();
         }
         function setOverride(mode) {
-          if (isPostLaunch(new Date()) && (mode === "haprep" || mode === "homealonepic")) return;
+          if (isPostLaunch(new Date()) && mode === "homealonepic") return;
           override = mode;
           overrideStamp = autoMode(new Date());
           applyMode(mode, new Date());
@@ -4907,7 +4928,6 @@
         btnPromo.addEventListener("click", function () { setOverride("promo"); });
         if (btnHomeAlone) btnHomeAlone.addEventListener("click", function () { setOverride("homealone"); });
         if (btnHomeAlonePic) btnHomeAlonePic.addEventListener("click", function () { setOverride("homealonepic"); });
-        if (btnHaprep) btnHaprep.addEventListener("click", function () { setOverride("haprep"); });
         if (btnHabuilds) btnHabuilds.addEventListener("click", function () { setOverride("habuilds"); });
         if (btnFood) btnFood.addEventListener("click", function () { setOverride("food"); });
         if (btnSeven) btnSeven.addEventListener("click", function () { setOverride("seven"); });
@@ -4916,7 +4936,6 @@
         btnPromoP.addEventListener("click", function () { setOverride("promo"); });
         if (btnHomeAloneP) btnHomeAloneP.addEventListener("click", function () { setOverride("homealone"); });
         if (btnHomeAlonePicP) btnHomeAlonePicP.addEventListener("click", function () { setOverride("homealonepic"); });
-        if (btnHaprepP) btnHaprepP.addEventListener("click", function () { setOverride("haprep"); });
         if (btnHabuildsP) btnHabuildsP.addEventListener("click", function () { setOverride("habuilds"); });
         if (btnFoodP) btnFoodP.addEventListener("click", function () { setOverride("food"); });
         if (btnSevenP) btnSevenP.addEventListener("click", function () { setOverride("seven"); });
@@ -4970,7 +4989,7 @@
             celebBreakId = -1;
           }
           if (override && overrideStamp !== am) override = null; // window changed: auto takes back over
-          if (override && isPostLaunch(now) && (override === "haprep" || override === "homealonepic")) override = null; // views removed from Dec 1 onward
+          if (override && isPostLaunch(now) && override === "homealonepic") override = null; // view removed from Dec 1 onward
           var mode;
           celebActiveNow = false;
           if (override) {
