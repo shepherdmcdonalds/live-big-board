@@ -3745,6 +3745,45 @@
     .stacked .hab-photo { height: 320px; flex: none; }
     .stacked .hap-item { font-size: 22px; }
     .stacked .hap-sub { font-size: 20px; }
+
+    /* Builds fit pass (Nov 30): the two box cards plus the full LTO
+       McFlurry section overflowed the fixed 1080px canvas and the
+       McFlurry steps/spec table ran off the bottom edge of the TV.
+       Compress the Builds view ONLY: tighter head, cards, diagram,
+       steps and notes, narrower box photos, and the McFlurry steps
+       and spec table side by side in two columns. No content or
+       wording changed; the Prep view and all other views untouched. */
+    .board.habuilds-on { padding-bottom: 12px; }
+    .habuilds-view { gap: 6px; }
+    .habuilds-view .hap-head { padding: 10px 24px 6px; }
+    .habuilds-view .hap-head h2 { font-size: 38px; }
+    .habuilds-view .hap-head p { font-size: 22px; }
+    .habuilds-view .hap-card-head { font-size: 24px; padding: 4px 16px 5px; }
+    .habuilds-view .hab-body { padding: 4px 12px 6px; gap: 10px; }
+    .habuilds-view .hab-diagram { gap: 6px; }
+    .habuilds-view .hab-cell { min-height: 58px; padding: 4px 9px 5px; }
+    .habuilds-view .hab-cell .pos { font-size: 17px; }
+    .habuilds-view .hab-cell .item { font-size: 21px; }
+    .habuilds-view .hab-cell .detail { font-size: 18px; }
+    .habuilds-view .hab-caption { margin-top: 3px; font-size: 18px; }
+    .habuilds-view ol.hab-steps { margin-top: 4px; }
+    .habuilds-view ol.hab-steps li { padding-top: 2px; padding-bottom: 2px; padding-left: 38px; font-size: 20px; }
+    .habuilds-view ol.hab-steps li::before { top: 2px; width: 26px; height: 26px; font-size: 16px; }
+    .habuilds-view .hab-photo-col { flex-basis: 158px; }
+    .habuilds-view .hab-note-in { margin: 4px 12px 8px; padding: 5px 12px; font-size: 20px; }
+    .habuilds-view .hab-lower { gap: 6px; }
+    .habuilds-view .hab-flurry-body { padding: 4px 16px 6px; justify-content: flex-start; }
+    .habuilds-view .hab-lede { font-size: 20px; }
+    .habuilds-view .hab-flurry-cols { display: grid; grid-template-columns: 1fr 1.05fr; gap: 4px 18px; margin-top: 4px; align-items: start; }
+    .habuilds-view .hab-flurry-cols ol.hab-steps { margin-top: 0; }
+    .habuilds-view table.hab-spec { margin-top: 0; font-size: 21px; }
+    .habuilds-view table.hab-spec th, .habuilds-view table.hab-spec td { padding: 3px 10px; }
+    .habuilds-view .hab-callout { padding: 6px 16px; font-size: 20px; }
+    .habuilds-view .hab-side { gap: 6px; }
+    .habuilds-view ul.hab-know { padding: 4px 16px 8px 36px; }
+    .habuilds-view ul.hab-know li { font-size: 19px; line-height: 1.13; padding-top: 2px; padding-bottom: 2px; }
+    .stacked .habuilds-view .hab-photo-col { flex-basis: auto; }
+    .stacked .habuilds-view .hab-flurry-cols { grid-template-columns: 1fr; }
   </style>
 </head>
   <body>
@@ -4294,6 +4333,7 @@
               <div class="hap-card-head">The LTO McFlurry Build</div>
               <div class="hab-flurry-body">
                 <p class="hab-lede">Hot fudge, Oreo, and M&amp;M&rsquo;s. Comes in Mini and Regular. Also sold &agrave; la carte.</p>
+                <div class="hab-flurry-cols">
                 <ol class="hab-steps">
                   <li>Fill soft serve to an inch above the fill line.</li>
                   <li>Tap twice.</li>
@@ -4308,6 +4348,7 @@
                   <tr><td>M&amp;M&rsquo;s</td><td class="num" colspan="2">1 slide (both sizes)</td></tr>
                   <tr><td>Blend time</td><td class="num">5&ndash;8 seconds</td><td class="num">3+ seconds</td></tr>
                 </table>
+                </div>
               </div>
             </div>
             <div class="hab-side">
