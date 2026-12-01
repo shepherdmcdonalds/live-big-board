@@ -3883,6 +3883,29 @@
       box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.9) !important;
     }
   </style>
+  <style>
+    /* Box 4 Recognition (Dec 1): single thank-you message, large bold flashing. */
+    .boxes-row .info-box.ib-box-recog .ib-body { justify-content: center; align-items: center; text-align: center; }
+    .boxes-row .info-box.ib-box-recog .recog-thanks {
+      margin: 0;
+      font-family: "Barlow Condensed", "Barlow", sans-serif;
+      font-size: 36px;
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffe600;
+      text-align: center;
+      animation: recogFlash 1.1s linear infinite;
+    }
+    @keyframes recogFlash {
+      0%, 49% { opacity: 1; color: #ffe600; }
+      50%, 100% { opacity: 0.35; color: #ffffff; }
+    }
+    .stacked .boxes-row .info-box.ib-box-recog .recog-thanks { font-size: 32px; }
+    @media (prefers-reduced-motion: reduce) {
+      .boxes-row .info-box.ib-box-recog .recog-thanks { animation: none; }
+    }
+  </style>
 </head>
   <body>
     <div class="stage">
@@ -4001,6 +4024,9 @@
             <div class="info-box ib-box-news">
               <div class="ib-head">News for Today</div>
               <div class="ib-body">
+                <p class="ib-news">- Holiday Meal Begins Today</p>
+                <p class="ib-news">- New Month: December Begins</p>
+                <p class="ib-news">- Holiday Meal is NOT allowed on a crew meal. Crew and managers must pay for it if you want the socks.</p>
                 <p class="ib-news">- <strong>Holiday Meal</strong> launches today</p>
                 <p class="ib-news">- Breakfast and lunch peaks were all green yesterday. Thank you, team.</p>
                 <p class="ib-news ib-fs-tip"><span class="fs-tip-label">FOOD SAFETY TIP</span> Never wipe your hands on your apron. Aprons come off for trash runs and restroom breaks.</p>
@@ -4009,9 +4035,7 @@
             <div class="info-box ib-box-recog">
               <div class="ib-head">Recognition</div>
               <div class="ib-body">
-                <p class="ib-news">Kayla &mdash; cleaning and sending pics at close.</p>
-                <p class="ib-news">Amanda &mdash; closing cleaning pics.</p>
-                <p class="ib-news">&#127874; Happy Birthday, Jennifer!</p>
+                <p class="recog-thanks">Thank you all Crew and Managers for a great November! We hit all our KPIs for last month!</p>
               </div>
             </div>
             </div>
