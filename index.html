@@ -3184,7 +3184,6 @@
     .ib-photo img{display:block;width:100%;height:70px;object-fit:cover;border-radius:10px}
     .boxes-row .info-box.ib-box-news .ib-body{padding:6px 20px 8px;justify-content:flex-start;gap:4px}
     .boxes-row .info-box.ib-box-news .ib-news{font-size:22px;line-height:1.12}
-    .boxes-row .info-box.ib-box-news .ib-news.ib-news-alert{font-size:34px;line-height:1.15;font-weight:800}
     .ib-greet{display:flex;align-items:center;gap:14px}
     .ib-greet .ib-news{flex:1 1 auto;min-width:0}
     .boxes-row .info-box.ib-box-news .ib-greet .ib-news{font-size:26px;line-height:1.1}
@@ -3918,6 +3917,18 @@
       .boxes-row .info-box.ib-box-recog .recog-thanks { animation: none; }
     }
   </style>
+  <style>
+    /* Box 1 urgent lead item (Dec 1): socks inventory warning at the top
+       of News for Today — extra-large, weight 800, noticeably bigger than
+       the standard 22px news lines; wraps inside Box 1 if needed. */
+    .boxes-row .info-box.ib-box-news .ib-news.ib-news-urgent {
+      font-size: 32px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+    .stacked .boxes-row .info-box.ib-box-news .ib-news.ib-news-urgent { font-size: 28px; }
+  </style>
 </head>
   <body>
     <div class="stage">
@@ -4036,7 +4047,7 @@
             <div class="info-box ib-box-news">
               <div class="ib-head">News for Today</div>
               <div class="ib-body">
-                <p class="ib-news ib-news-alert">We will do Inventory On Socks Each Shift. Stealing = Termination</p>
+                <p class="ib-news ib-news-urgent">We will do Inventory On Socks Each Shift. Stealing = Termination</p>
                 <p class="ib-news">- Holiday Meal Begins Today</p>
                 <p class="ib-news">- New Month: December Begins</p>
                 <p class="ib-news">- Holiday Meal is NOT allowed on a crew meal. Crew and managers must pay for it if you want the socks.</p>
@@ -4091,12 +4102,12 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE</div>
-                <div class="t-value">93<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">94<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">24<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">27<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
@@ -4529,12 +4540,12 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE</div>
-                <div class="t-value">93<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">94<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">24<span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">27<span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
@@ -4549,7 +4560,7 @@
               </div>
               <div class="total-tile">
                 <div class="t-label">All Net +/&minus; %</div>
-                <div class="t-value val-good"><span class="c-val val-good">11.12%</span></div>
+                <div class="t-value val-good"><span class="c-val val-good">12.98%</span></div>
               </div>
             </div>
           </section>
@@ -4560,7 +4571,7 @@
             <div class="seven-row"><span class="c-hour">7&ndash;8 AM</span><span class="c-val">93<span class="mark ok">&#10003;</span></span><span class="c-val">14<span class="mark ok">&#10003;</span></span><span class="c-val">22<span class="mark ok">&#10003;</span></span><span class="c-val">100%<span class="mark ok">&#10003;</span></span><span class="c-val val-good">23.16%</span><span class="c-val">$11.16</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 AM</span><span class="c-val">72<span class="mark ok">&#10003;</span></span><span class="c-val">11<span class="mark ok">&#10003;</span></span><span class="c-val">17<span class="mark ok">&#10003;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-good">61.42%</span><span class="c-val">$18.81</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 AM</span><span class="c-val">99<span class="mark ok">&#10003;</span></span><span class="c-val">31<span class="mark ok">&#10003;</span></span><span class="c-val">37<span class="mark ok">&#10003;</span></span><span class="c-val val-bad">66.67%<span class="mark bad">&#10007;</span></span><span class="c-val val-good">28.68%</span><span class="c-val">$28.18</span></div>
-            <div class="seven-row inprogress"><span class="c-hour">10&ndash;11 AM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row inprogress"><span class="c-hour">10&ndash;11 AM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val">96<span class="mark ok">&#10003;</span></span><span class="c-val">54<span class="mark ok">&#10003;</span></span><span class="c-val">33<span class="mark ok">&#10003;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-good">114.78%</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">11 AM&ndash;12 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">12&ndash;1 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">1&ndash;2 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
@@ -4572,7 +4583,7 @@
             <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">93<span class="mark ok">&#10003;</span></span><span class="c-val">24<span class="mark ok">&#10003;</span></span><span class="c-val">34<span class="mark ok">&#10003;</span></span><span class="c-val">75.00%<span class="mark ok">&#10003;</span></span><span class="c-val val-good">11.12%</span><span class="c-val rmhc-total">$28.18</span></div>
+            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">94<span class="mark ok">&#10003;</span></span><span class="c-val">27<span class="mark ok">&#10003;</span></span><span class="c-val">34<span class="mark ok">&#10003;</span></span><span class="c-val">75.00%<span class="mark ok">&#10003;</span></span><span class="c-val val-good">12.98%</span><span class="c-val rmhc-total">$28.18</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
             <div class="seven-rmhc-main">
