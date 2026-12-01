@@ -3929,59 +3929,6 @@
     }
     .stacked .boxes-row .info-box.ib-box-news .ib-news.ib-news-urgent { font-size: 28px; }
   </style>
-  <style>
-    /* ===== CUT BANNER (Home only, Dec 1, 2026, 6-8 PM): large flashing
-       reminder at the very top of the Home view, above the four Home
-       boxes. Visibility is time-gated by the script at the end of the
-       body (wall clock, Dec 1, 2026, 18:00-20:00 local) via the hidden
-       attribute; the rules below also force it off in every non-Home
-       view so it can never appear on Peak, Promotions, 6-to-10, Food
-       Cost, or the Home Alone views. Flash: red background / white text
-       alternating with yellow background / navy text, about once per
-       second, with a white border, matching the approved mockup. ===== */
-    .cut-banner {
-      flex: 0 0 auto;
-      border: 5px solid #ffffff;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(11, 42, 91, 0.35), 0 0 0 2px rgba(11, 42, 91, 0.25);
-      text-align: center;
-      padding: 8px 24px 10px;
-      animation: cutBannerFlash 1s linear infinite;
-    }
-    .cut-banner[hidden] { display: none !important; }
-    .board.peak-on .cut-banner,
-    .board.promo-on .cut-banner,
-    .board.seven-on .cut-banner,
-    .board.food-on .cut-banner,
-    .board.homealone-on .cut-banner,
-    .board.homealonepic-on .cut-banner,
-    .board.havideo-on .cut-banner,
-    .board.habuilds-on .cut-banner { display: none !important; }
-    @keyframes cutBannerFlash {
-      0%, 49% { background-color: #d42426; color: #ffffff; }
-      50%, 100% { background-color: #ffd400; color: #0b2a5b; }
-    }
-    .cut-banner .cb-line1 {
-      font-family: "Barlow Condensed", "Barlow", sans-serif;
-      font-weight: 700;
-      font-size: 56px;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .cut-banner .cb-line2 {
-      font-family: "Barlow", sans-serif;
-      font-weight: 700;
-      font-size: 36px;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-    .stacked .cut-banner .cb-line1 { font-size: 30px; white-space: normal; }
-    .stacked .cut-banner .cb-line2 { font-size: 22px; white-space: normal; }
-    @media (prefers-reduced-motion: reduce) {
-      .cut-banner { animation: none; background-color: #d42426; color: #ffffff; }
-    }
-  </style>
 </head>
   <body>
     <div class="stage">
@@ -4080,10 +4027,6 @@
         </header>
 
         <main>
-          <div class="cut-banner" id="cutBanner" role="alert" hidden>
-            <div class="cb-line1">&#9888; CUT NEEDED: SEND SOMEONE HOME 7&ndash;8 PM &#9888;</div>
-            <div class="cb-line2">Mary is leaving at 8 PM tonight (instead of 9)</div>
-          </div>
           <div class="travel-path" role="note" aria-label="Travel Path reminder: once an hour, every hour">
             <span class="tp-glyph" aria-hidden="true">🚶</span>
             <span class="tp-text">TRAVEL PATH &middot; ONCE AN HOUR, EVERY HOUR</span>
@@ -5210,27 +5153,6 @@
         }
         cdTick();
         setInterval(cdTick, 1000);
-      })();
-    </script>
-    <script>
-      /* Cut banner time gate (Dec 1, 2026 only): the Home cut reminder
-         shows only between 6:00 PM and 8:00 PM local (board) time on
-         Tuesday, December 1, 2026, and never again after that window.
-         Same wall-clock pattern as the board's peak-window timing:
-         check once on load, then once a second. The banner element
-         lives at the top of the Home view; CSS keeps it off every
-         other view regardless of this gate. */
-      (function () {
-        var el = document.getElementById("cutBanner");
-        if (!el) return;
-        function inCutWindow(d) {
-          return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 1 && d.getHours() >= 18 && d.getHours() < 20;
-        }
-        function updateCutBanner() {
-          el.hidden = !inCutWindow(new Date());
-        }
-        updateCutBanner();
-        setInterval(updateCutBanner, 1000);
       })();
     </script>
     <!-- Keep-awake: invisible looping muted video so Silk on Fire TV treats the
