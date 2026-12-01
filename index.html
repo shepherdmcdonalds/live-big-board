@@ -4745,8 +4745,6 @@
            Builds page holds for a full 60 seconds — see ROT_DURATIONS.
            Any manual choice sets an override, which pauses rotation until
            the next peak-window change or a reload. */
-        var rotView = "off";        // view the rotation is currently showing
-        var rotSince = Date.now();  // when the current rotation view started
         var prevAuto = null;        // last seen auto mode, to spot window changes
         var rotInd = document.getElementById("rotInd");
         function updateRotInd() {
@@ -4770,7 +4768,6 @@
            rotation settles to Home, DAR, and Box Builds with no video. */
         var ROT_ORDER_LAUNCH = ["off", "havideo", "habuilds", "seven"];
         var ROT_ORDER_POST = ["off", "seven", "habuilds"];
-        var peakSince = null; // start of the current auto Peak window (Nov 30 + Dec 1 video-break cycle)
         function isLaunchDay(d) {
           return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 1;
         }
@@ -4788,6 +4785,40 @@
         function viewOrderFor(d) {
           if (!isPostLaunch(d)) return VIEW_ORDER;
           return VIEW_ORDER.filter(function (v) { return v !== "homealonepic"; });
+        }
+        /* Wall-clock peak window start (local time): 07:00 breakfast,
+           11:00 lunch, 17:00 dinner. Returns a Date at the window start
+           for today, or null when not in a peak window. Used so the
+           300-second video-break cycle is anchored to the window itself,
+           not to when the page happened to load. */
+        function peakWindowStart(d) {
+          var mins = d.getHours() * 60 + d.getMinutes();
+          var startHour = null;
+          if (mins >= 420 && mins < 540) startHour = 7;
+          else if (mins >= 660 && mins < 840) startHour = 11;
+          else if (mins >= 1020 && mins < 1140) startHour = 17;
+          if (startHour === null) return null;
+          return new Date(d.getFullYear(), d.getMonth(), d.getDate(), startHour, 0, 0, 0);
+        }
+        /* Wall-clock off-peak rotation: anchored to local midnight.
+           Milliseconds since midnight modulo the order's total cycle
+           length, walked through ROT_DURATIONS, gives the view that is
+           due right now — so a reload lands on the due view instead of
+           always restarting at Home. */
+        function rotationViewFor(d) {
+          var order = rotOrderFor(d);
+          var total = 0;
+          for (var i = 0; i < order.length; i++) total += (ROT_DURATIONS[order[i]] || 30000);
+          if (total <= 0 || order.length === 0) return "off";
+          var midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
+          var pos = (d.getTime() - midnight.getTime()) % total;
+          var acc = 0;
+          for (var j = 0; j < order.length; j++) {
+            var dur = ROT_DURATIONS[order[j]] || 30000;
+            if (pos < acc + dur) return order[j];
+            acc += dur;
+          }
+          return order[order.length - 1];
         }
         /* All-green check for the touchdown celebration: the most recently
            CLOSED hour row in the current peak's card counts only when all
@@ -5031,12 +5062,9 @@
           var am = autoMode(now);
           if (prevAuto === null) prevAuto = am;
           if (am !== prevAuto) {
-            /* Peak window changed: any manual pause ends and the rotation
-               restarts on Home with a fresh dwell timer. */
+            /* Peak window changed: any manual pause ends. Rotation and
+               peak cycle are wall-clock driven, so no timers to reset. */
             prevAuto = am;
-            rotView = "off";
-            rotSince = now.getTime();
-            peakSince = null;
             celebBreakId = -1;
           }
           if (override && overrideStamp !== am) override = null; // window changed: auto takes back over
@@ -5052,37 +5080,36 @@
                  video for 60 seconds, repeating on a 300-second cycle
                  until the peak window ends; if the last closed hour was
                  all green, the break opens with the 20-second touchdown
-                 celebration, then the video plays the remaining ~40s. */
-              if (peakSince === null) peakSince = now.getTime();
-              var cycLen = 300000;
-              var peakMs = now.getTime() - peakSince;
-              var peakCycle = Math.floor(peakMs / cycLen);
-              var peakPhase = peakMs % cycLen;
-              mode = peakPhase >= 240000 ? "havideo" : "peak";
-              if (mode === "havideo") {
-                if (celebBreakId !== peakCycle) {
-                  celebBreakId = peakCycle;
-                  celebAllGreen = lastClosedHourAllGreen(now);
+                 celebration, then the video plays the remaining ~40s.
+                 The cycle phase is computed from the current peak
+                 window's wall-clock start (07:00 / 11:00 / 17:00), so a
+                 reload during the video window returns straight to the
+                 video and a reload during Peak Mode does not restart
+                 the countdown to the next break. */
+              var winStart = peakWindowStart(now);
+              if (winStart) {
+                var cycLen = 300000;
+                var peakMs = now.getTime() - winStart.getTime();
+                var peakCycle = Math.floor(peakMs / cycLen);
+                var peakPhase = peakMs % cycLen;
+                mode = peakPhase >= 240000 ? "havideo" : "peak";
+                if (mode === "havideo") {
+                  if (celebBreakId !== peakCycle) {
+                    celebBreakId = peakCycle;
+                    celebAllGreen = lastClosedHourAllGreen(now);
+                  }
+                  celebActiveNow = celebAllGreen && peakPhase < 260000;
                 }
-                celebActiveNow = celebAllGreen && peakPhase < 260000;
+              } else {
+                mode = "peak";
               }
             } else {
-              peakSince = null;
               celebBreakId = -1;
               mode = "peak"; // peak windows own the screen, no rotation
             }
           } else {
-            peakSince = null;
             celebBreakId = -1;
-            var order = rotOrderFor(now);
-            if (order.indexOf(rotView) < 0) { rotView = "off"; rotSince = now.getTime(); }
-            if (now.getTime() - rotSince >= (ROT_DURATIONS[rotView] || 30000)) {
-              var ri = order.indexOf(rotView);
-              if (ri < 0) ri = 0;
-              rotView = order[(ri + 1) % order.length];
-              rotSince = now.getTime();
-            }
-            mode = rotView;
+            mode = rotationViewFor(now);
           }
           if (mode !== appliedMode || mode === "peak") applyMode(mode, now);
           else updateRotInd();
