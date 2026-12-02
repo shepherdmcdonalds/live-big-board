@@ -3572,32 +3572,41 @@
       overflow: hidden;
     }
     .board.peak-on .fs-strip { display: none; }
-    /* ===== LABOR BANNER (temporary, top of Home): full-width flashing
-       red/yellow break banner in the established labor-banner style.
-       Remove this block together with the #laborBanner element. ===== */
+    /* ===== LABOR BANNER (temporary, FULL-SCREEN takeover): while the
+       #laborBanner element is present it covers the entire board screen
+       above every rotating view, Peak Mode included. It PULSES via the
+       small script under the element: full-screen 12s, hidden 48s,
+       repeating, and after 10 minutes from page load it stays hidden.
+       It is a direct child of #board (not inside <main>, which several
+       views hide) and uses position: fixed; inset: 0 — the board's JS
+       transform makes #board its containing block, so it fills the
+       1920x1080 canvas that is scaled to the screen. Remove this block
+       together with the #laborBanner element and its pulse script. ===== */
     .labor-banner {
-      flex: 0 0 auto;
-      margin: 4px 0 0;
-      padding: 8px 20px;
-      border: 5px solid #ffffff;
-      border-radius: 10px;
-      box-shadow: var(--shadow);
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 48px 72px;
+      box-sizing: border-box;
+      border: 14px solid #ffffff;
       text-align: center;
       font-family: "Barlow Condensed", "Barlow", sans-serif;
       font-weight: 700;
-      font-size: 76px;
+      font-size: 170px;
       letter-spacing: 0.04em;
       line-height: 1.05;
       text-transform: uppercase;
-      white-space: nowrap;
       animation: laborBannerFlash 1s steps(1, end) infinite;
     }
     @keyframes laborBannerFlash {
       0%, 49% { background-color: #d50000; color: #ffffff; }
       50%, 100% { background-color: #ffd600; color: #8f0000; }
     }
-    .board.peak-on .labor-banner { display: none; }
-    .stacked .labor-banner { font-size: 36px; white-space: normal; }
+    .stacked .labor-banner { font-size: 76px; padding: 24px 18px; border-width: 8px; }
     @media (prefers-reduced-motion: reduce) {
       .labor-banner { animation: none; background-color: #d50000; color: #ffffff; }
     }
@@ -4074,6 +4083,34 @@
           <div class="gf gf-right"></div>
         </div>
 
+        <!-- LABOR BANNER (temporary): full-screen takeover that PULSES —
+             full-screen 12s, hidden 48s, repeating, and after 10 minutes
+             from page load it hides itself and stays hidden. Direct child
+             of #board on purpose — <main> is display:none in the Home
+             Alone, picture, video, and Box Builds views, which would hide
+             it. Delete this element, the pulse script under it, and the
+             .labor-banner CSS block together to take the banner down. -->
+        <div class="labor-banner" id="laborBanner" role="alert">PUT 2 PEOPLE ON BREAK</div>
+        <script>
+          /* LABOR BANNER PULSE (temporary, remove with #laborBanner):
+             show full-screen 12s, hide 48s, repeat; once 10 minutes have
+             passed since page load, hide for good. Keyed off the banner
+             element's presence — no element, no pulse. */
+          (function () {
+            var el = document.getElementById("laborBanner");
+            if (!el) return;
+            var SHOW_MS = 12000, CYCLE_MS = 60000, TOTAL_MS = 10 * 60 * 1000;
+            var start = Date.now();
+            function tick() {
+              var t = Date.now() - start;
+              if (t >= TOTAL_MS) { el.style.display = "none"; return; }
+              el.style.display = (t % CYCLE_MS) < SHOW_MS ? "flex" : "none";
+              setTimeout(tick, 250);
+            }
+            tick();
+          })();
+        </script>
+
         <button type="button" class="nav-arrow nav-prev" id="navPrev" aria-label="Previous view: cycle board views">&#8249;<span class="nav-arrow-label" id="navPrevLabel">Peak</span></button>
         <button type="button" class="nav-arrow nav-next" id="navNext" aria-label="Next view: cycle board views">&#8250;<span class="nav-arrow-label" id="navNextLabel">Promotions</span></button>
 
@@ -4141,7 +4178,6 @@
         </header>
 
         <main>
-          <div class="labor-banner" id="laborBanner" role="alert">PUT 2 PEOPLE ON BREAK</div>
           <div class="travel-path" role="note" aria-label="Travel Path reminder: once an hour, every hour">
             <span class="tp-glyph" aria-hidden="true">🚶</span>
             <span class="tp-text">TRAVEL PATH &middot; ONCE AN HOUR, EVERY HOUR</span>
