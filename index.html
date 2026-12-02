@@ -3952,6 +3952,68 @@
       font-size: 15px; font-weight: 800; line-height: 1;
     }
   </style>
+  <style>
+    /* ===== Recognition visibility fix + gold thank-you line (Dec 2) =====
+       Root cause of "recognition is not showing": Box 4 lives inside
+       .boxes-row, and .board.peak-on .boxes-row is display:none, so
+       Recognition vanished for the whole of every peak window
+       (7-9 AM, 11 AM-2 PM, 5-7 PM) — exactly when Brad checked — and
+       off-peak it only appeared in Home's 30-second rotation slot.
+       Fix: a Peak Mode Recognition strip (.peak-recog) in the same turf
+       look as the .peak-rmhc strip, carrying the same three lines, so
+       Recognition stays on screen during peaks too. Home Box 4 keeps
+       its layout; only the thank-you line turns bold gold (#FFD54F),
+       like yesterday. The birthday rows keep their normal styling. */
+    .boxes-row .info-box.ib-box-recog .recog-row.recog-thanks {
+      color: #FFD54F;
+      font-weight: 800;
+    }
+    .peak-recog { display: none; }
+    .board.peak-on .peak-recog {
+      display: flex;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+      margin: 6px 100px 0;
+      padding: 5px 24px;
+      background: #0a4d1c;
+      border: 3px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .peak-recog-label {
+      font-family: "Barlow Condensed", "Barlow", sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      color: #ffe9a8;
+      white-space: nowrap;
+    }
+    .peak-recog-thanks {
+      font-family: "Barlow Condensed", "Barlow", sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.1;
+      color: #FFD54F;
+      white-space: nowrap;
+    }
+    .peak-recog-bday {
+      font-family: "Barlow Condensed", "Barlow", sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      line-height: 1.1;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .peak-recog-sep { font-size: 26px; line-height: 1.1; color: var(--gold-soft); }
+    .stacked .board.peak-on .peak-recog { margin: 10px 14px 0; }
+    .stacked .peak-recog-thanks, .stacked .peak-recog-bday { white-space: normal; }
+  </style>
 </head>
   <body>
     <div class="stage">
@@ -4075,7 +4137,6 @@
                 <p class="ib-news" style="color:#FF5252">- <strong>Need FOCUS on Dinner Peak Tonight, Need to make OEPE tonight</strong></p>
                 <p class="ib-news" style="color:#4FC3F7">- <strong>Denise 11-12 today Daily Count/Kitchen Cleaning Tasks</strong></p>
                 <p class="ib-news" style="color:#F48FB1">- <strong>Hospitality begins with a genuine greeting to every guest. Has to happen every encounter with a customer.</strong></p>
-                <p class="ib-news">- Holiday Meal is live (launched Dec 1)</p>
                 <p class="ib-news">- <strong>A Win for Yesterday:</strong> Breakfast and Lunch peaks were all green yesterday &mdash; thank the team.</p>
                 <p class="ib-news ib-fs-tip"><span class="fs-tip-label">FOOD SAFETY TIP</span> Sick means stay home. Report vomiting, diarrhea, or a sore throat with fever to your manager.</p>
               </div>
@@ -4083,7 +4144,7 @@
             <div class="info-box ib-box-recog">
               <div class="ib-head">Recognition</div>
               <div class="ib-body">
-                <p class="recog-row">Thank you all Crew and Managers for a great November!</p>
+                <p class="recog-row recog-thanks">Thank you all Crew and Managers for a great November!</p>
                 <p class="recog-birthday">🎂 Happy Birthday, Brisa!</p>
                 <p class="recog-birthday">🎂 Happy Birthday, Kayla!</p>
               </div>
@@ -4209,6 +4270,15 @@
 
             </div>
         </main>
+
+        <section class="peak-recog" aria-label="Recognition">
+          <span class="peak-recog-label">Recognition</span>
+          <span class="peak-recog-thanks">Thank you all Crew and Managers for a great November!</span>
+          <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+          <span class="peak-recog-bday">🎂 Happy Birthday, Brisa!</span>
+          <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+          <span class="peak-recog-bday">🎂 Happy Birthday, Kayla!</span>
+        </section>
 
         <section class="peak-rmhc" aria-label="RMHC today">
           <div class="peak-rmhc-main">
