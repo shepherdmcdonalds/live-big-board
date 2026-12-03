@@ -4828,15 +4828,15 @@
         var overrideStamp = null; // auto mode at the moment the override was set
         var appliedMode = null;
         /* Auto-rotation (signage): outside peak windows, the post-launch
-           rotation (ROT_ORDER_POST, from Dec 2, 2026) runs six screens in
-           order — Home, the DAR (6 to 10), Promotions, the Home Alone
-           video (trailer), Box Builds, and Game Time (Peak Mode view) —
-           and Game Time still owns the screen during peak windows with
-           its video breaks. The Home Alone Meal guide, the Home Alone
-           Picture, and Food Cost stay out of the swap (manual buttons /
-           arrows only). Per-view dwell: Home, DAR, Promotions, and Game
-           Time 30 seconds each; the Home Alone video and Box Builds hold
-           for a full 60 seconds each — see ROT_DURATIONS.
+           rotation (ROT_ORDER_POST, from Dec 3, 2026) runs four screens in
+           order — Home, the DAR (6 to 10), Promotions, and the Home Alone
+           video (trailer) — and Game Time still owns the screen during
+           peak windows with its video breaks (peak-window takeover only,
+           never a rotation step). Food Cost, Box Builds, the Home Alone
+           Meal guide, and the Home Alone Picture stay out of the swap
+           (manual buttons / arrows only). Per-view dwell: Home, DAR, and
+           Promotions 30 seconds each; the Home Alone video holds for a
+           full 60 seconds — see ROT_DURATIONS.
            Any manual choice sets an override, which pauses rotation until
            the next peak-window change or a reload. */
         var prevAuto = null;        // last seen auto mode, to spot window changes
@@ -4850,7 +4850,7 @@
         var VIEW_ORDER = ["off", "seven", "habuilds", "promo", "homealone", "homealonepic", "havideo", "food", "peak"];
         var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", homealone: "Home Alone Meal", homealonepic: "Home Alone Picture", havideo: "Home Alone Video", habuilds: "Box Builds", food: "Food Cost", seven: "6 to 10", peak: "Peak" };
         var ROT_ORDER = ["off", "seven", "habuilds"];
-        var ROT_DURATIONS = { off: 30000, seven: 30000, food: 30000, promo: 30000, habuilds: 60000, havideo: 60000, peak: 30000 };
+        var ROT_DURATIONS = { off: 30000, seven: 30000, promo: 30000, havideo: 60000 };
         /* Launch lineup (Mon Nov 30 preview + Tue Dec 1, 2026 launch day,
            local/board time): the rotation is exactly Home, the Home Alone
            video, Box Builds, and the DAR (6 to 10) — and during peak
@@ -4860,16 +4860,15 @@
            onward the Home Alone countdown picture view is likewise gone
            (out of VIEW_ORDER, nav, and the DOM). Brad decided Dec 1 to
            KEEP the Home Alone holiday trailer in the rotation after
-           launch day — Tony will like it. From Dec 2, 2026 the
-           post-launch rotation is the six-screen lineup for Tony's
-           visit, in order: Home, DAR (6 to 10), Promotions, Home Alone
-           video, Box Builds, Game Time (Peak Mode view). Game Time in
-           the rotation renders the existing Peak Mode view; during peak
+           launch day — Tony will like it. From Dec 3, 2026 the
+           post-launch rotation is four screens, in order: Home, DAR
+           (6 to 10), Promotions, Home Alone video. Food Cost and Box
+           Builds stay on the board but out of the rotation; during peak
            windows Peak Mode still owns the screen with its video breaks
-           (Home Alone trailer breaks and the Touchdown Celebration path
-           unchanged). */
+           via its peak-window takeover (Home Alone trailer breaks and
+           the Touchdown Celebration path unchanged). */
         var ROT_ORDER_LAUNCH = ["off", "havideo", "habuilds", "seven"];
-        var ROT_ORDER_POST = ["off", "seven", "food", "promo", "havideo", "habuilds", "peak"];
+        var ROT_ORDER_POST = ["off", "seven", "promo", "havideo"];
         function isLaunchDay(d) {
           return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 1;
         }
