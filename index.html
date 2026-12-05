@@ -3952,7 +3952,7 @@
            are plain dollars only (no highlight, no check/X); only the
            TOTAL row's RMHC cell carries .rmhc-total, so only it joins
            the warning highlight. -->
-      <div class="board" id="board" data-rmhc-warning="on" tabindex="0" aria-label="Live Big Board scoreboard">
+      <div class="board" id="board" data-rmhc-warning="off" tabindex="0" aria-label="Live Big Board scoreboard">
 
         <div class="snow" aria-hidden="true"></div>
 
@@ -4076,7 +4076,7 @@
             <div class="info-box ib-box-mtd">
               <div class="ib-head">RMHC + MTD Operations</div>
               <div class="ib-body">
-                <div class="ib-rmhc-combined"><span class="rc-seg">RMHC Today <strong class="rmhc-total">$100.85</strong></span></div>
+                <div class="ib-rmhc-combined"><span class="rc-seg">RMHC Today <strong class="rmhc-total">$109.00</strong></span></div>
                 <div class="ib-rmhc-one">RMHC &mdash; Yesterday <strong>$113.02</strong> &middot; MTD <strong>$300.00</strong> &middot; Pace <strong>$78.57/day</strong> needed</div>
                 <div class="ib-line">Food Over Base <strong>1.99%</strong> vs 2.75% target for Dec 1&ndash;3 <span class="ok">&#10003;</span></div>
                 <div class="ib-line" style="color: #ffffff; font-weight: 700;">MTD Sales down <span style="color: #1e7d32;">6.0%</span> vs last year</div>
@@ -4103,22 +4103,22 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE W/O Parked</div>
-                <div class="t-value">128 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">133 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">79 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">82 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS Time Per GC</div>
-                <div class="t-value">43 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">45 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
-              <div class="total-tile">
+              <div class="total-tile miss">
                 <div class="t-label">Healthy Usage</div>
-                <div class="t-value">76% <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">71% <span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target 75% or more</div>
               </div>
             </div>
@@ -4195,7 +4195,7 @@
         <section class="peak-rmhc" aria-label="RMHC today">
           <div class="peak-rmhc-main">
             <span class="peak-rmhc-label">RMHC Today</span>
-            <span class="peak-rmhc-value rmhc-total">$100.85</span>
+            <span class="peak-rmhc-value rmhc-total">$109.00</span>
           </div>
           <div class="rmhc-warning" role="alert">&#9888; WARNING: RMHC ISN'T GROWING. MAKE SURE YOU'RE ASKING EVERY GUEST TO ROUND UP &#9888;</div>
         </section>
@@ -4411,27 +4411,27 @@
             <div class="totals-grid">
               <div class="total-tile">
                 <div class="t-label">OEPE W/O Parked</div>
-                <div class="t-value">128 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">133 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 150 or less</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">79 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">82 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS Time Per GC</div>
-                <div class="t-value">43 <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">45 <span class="t-mark ok">&#10003;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
-              <div class="total-tile">
+              <div class="total-tile miss">
                 <div class="t-label">Healthy Usage</div>
-                <div class="t-value">76% <span class="t-mark ok">&#10003;</span></div>
+                <div class="t-value">71% <span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target 75% or more</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">All Net +/&minus; %</div>
-                <div class="t-value val-bad">-13.02%</div>
+                <div class="t-value val-bad">-13.26%</div>
               </div>
             </div>
           </section>
@@ -4452,14 +4452,14 @@
             <div class="seven-row"><span class="c-hour">5&ndash;6 PM</span><span class="c-val">200 <span class="mark bad">&#10007;</span></span><span class="c-val">78 <span class="mark ok">&#10003;</span></span><span class="c-val">35 <span class="mark ok">&#10003;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-bad">-10.89%</span><span class="c-val">$80.22</span></div>
             <div class="seven-row"><span class="c-hour">6&ndash;7 PM</span><span class="c-val">122 <span class="mark ok">&#10003;</span></span><span class="c-val">44 <span class="mark ok">&#10003;</span></span><span class="c-val">31 <span class="mark ok">&#10003;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">2.01%</span><span class="c-val">$88.46</span></div>
             <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val">239 <span class="mark bad">&#10007;</span></span><span class="c-val">288 <span class="mark bad">&#10007;</span></span><span class="c-val">100 <span class="mark bad">&#10007;</span></span><span class="c-val">0% <span class="mark bad">&#10007;</span></span><span class="c-val val-good">+29.26%</span><span class="c-val">$96.57</span></div>
-            <div class="seven-row inprogress"><span class="c-hour">8&ndash;9 PM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val">$100.85</span></div>
-            <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">128 <span class="mark ok">&#10003;</span></span><span class="c-val">79 <span class="mark ok">&#10003;</span></span><span class="c-val">43 <span class="mark ok">&#10003;</span></span><span class="c-val">76% <span class="mark ok">&#10003;</span></span><span class="c-val val-bad">-13.02%</span><span class="c-val rmhc-total">$100.85</span></div>
+            <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val">205 <span class="mark bad">&#10007;</span></span><span class="c-val">122 <span class="mark bad">&#10007;</span></span><span class="c-val">104 <span class="mark bad">&#10007;</span></span><span class="c-val">0% <span class="mark bad">&#10007;</span></span><span class="c-val val-good">+9.66%</span><span class="c-val">$100.85</span></div>
+            <div class="seven-row inprogress"><span class="c-hour">9&ndash;10 PM<span class="ip-pill">IN PROGRESS</span></span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val">$109.00</span></div>
+            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">133 <span class="mark ok">&#10003;</span></span><span class="c-val">82 <span class="mark ok">&#10003;</span></span><span class="c-val">45 <span class="mark ok">&#10003;</span></span><span class="c-val">71% <span class="mark bad">&#10007;</span></span><span class="c-val val-bad">-13.26%</span><span class="c-val rmhc-total">$109.00</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
             <div class="seven-rmhc-main">
               <span class="seven-rmhc-label">RMHC Today</span>
-              <span class="seven-rmhc-value rmhc-total">$100.85</span>
+              <span class="seven-rmhc-value rmhc-total">$109.00</span>
             </div>
             <div class="rmhc-warning" role="alert">&#9888; WARNING: RMHC ISN'T GROWING. MAKE SURE YOU'RE ASKING EVERY GUEST TO ROUND UP &#9888;</div>
           </div>
