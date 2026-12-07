@@ -3832,8 +3832,8 @@
       display: flex;
       flex: 0 0 auto;
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
+      justify-content: flex-start;
+      flex-wrap: nowrap;
       gap: 4px 18px;
       margin: 6px 100px 0;
       padding: 5px 24px;
@@ -3872,6 +3872,30 @@
     .peak-recog-sep { font-size: 26px; line-height: 1.1; color: var(--gold-soft); }
     .stacked .board.peak-on .peak-recog { margin: 10px 14px 0; }
     .stacked .peak-recog-thanks, .stacked .peak-recog-bday { white-space: normal; }
+    /* Recognition ticker (Dec 7): the label stays fixed at the left and
+       the items scroll horizontally in a continuous loop, one line high,
+       no wrapping — same window/track pattern as the urgent ticker. The
+       track holds two identical sets; sliding it -50% loops seamlessly. */
+    .peak-recog-label { flex: 0 0 auto; }
+    .peak-recog-window {
+      flex: 1 1 auto; min-width: 0; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .peak-recog-track {
+      display: inline-flex; white-space: nowrap; will-change: transform;
+      animation: recog-scroll 45s linear infinite;
+    }
+    .peak-recog-set {
+      display: inline-flex; align-items: center; gap: 18px; padding-right: 18px;
+    }
+    .peak-recog-set .peak-recog-thanks, .peak-recog-set .peak-recog-bday { white-space: nowrap; }
+    @keyframes recog-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .peak-recog-track { animation: none; }
+    }
 
   </style>
   <style>
@@ -4010,6 +4034,9 @@
             <div class="info-box ib-box-recog">
               <div class="ib-head">Recognition</div>
               <div class="ib-body">
+                <p class="recog-row recog-thanks">Great job Breakfast team &mdash; 102 OEPE yesterday!</p>
+                <p class="recog-row">Lunch team &mdash; 140 OEPE yesterday. Let&rsquo;s work on it today.</p>
+                <p class="recog-row">Dinner team &mdash; 133 OEPE yesterday. Let&rsquo;s work on it today.</p>
                 <p class="recog-row"><strong>Kayla</strong> &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</p>
                 <p class="recog-row"><strong>Amanda</strong> &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</p>
               </div>
@@ -4134,9 +4161,34 @@
 
         <section class="peak-recog" aria-label="Recognition">
           <span class="peak-recog-label">Recognition</span>
-          <span class="peak-recog-bday">Kayla &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</span>
-          <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
-          <span class="peak-recog-bday">Amanda &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</span>
+          <div class="peak-recog-window">
+            <div class="peak-recog-track">
+              <span class="peak-recog-set">
+                <span class="peak-recog-thanks">Great job Breakfast team &mdash; 102 OEPE yesterday!</span>
+                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+                <span class="peak-recog-bday">Lunch team &mdash; 140 OEPE yesterday. Let&rsquo;s work on it today.</span>
+                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+                <span class="peak-recog-bday">Dinner team &mdash; 133 OEPE yesterday. Let&rsquo;s work on it today.</span>
+                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+                <span class="peak-recog-bday">Kayla &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</span>
+                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+                <span class="peak-recog-bday">Amanda &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</span>
+                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
+              </span>
+              <span class="peak-recog-set" aria-hidden="true">
+                <span class="peak-recog-thanks">Great job Breakfast team &mdash; 102 OEPE yesterday!</span>
+                <span class="peak-recog-sep">&middot;</span>
+                <span class="peak-recog-bday">Lunch team &mdash; 140 OEPE yesterday. Let&rsquo;s work on it today.</span>
+                <span class="peak-recog-sep">&middot;</span>
+                <span class="peak-recog-bday">Dinner team &mdash; 133 OEPE yesterday. Let&rsquo;s work on it today.</span>
+                <span class="peak-recog-sep">&middot;</span>
+                <span class="peak-recog-bday">Kayla &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</span>
+                <span class="peak-recog-sep">&middot;</span>
+                <span class="peak-recog-bday">Amanda &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</span>
+                <span class="peak-recog-sep">&middot;</span>
+              </span>
+            </div>
+          </div>
         </section>
 
         <section class="peak-rmhc" aria-label="RMHC today">
