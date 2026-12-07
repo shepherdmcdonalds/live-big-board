@@ -3819,10 +3819,14 @@
        (7-9 AM, 11 AM-2 PM, 5-7 PM) — exactly when Brad checked — and
        off-peak it only appeared in Home's 30-second rotation slot.
        Fix: a Peak Mode Recognition strip (.peak-recog) in the same turf
-       look as the .peak-rmhc strip, carrying the same three lines, so
-       Recognition stays on screen during peaks too. Home Box 4 keeps
-       its layout; only the thank-you line turns bold gold (#FFD54F),
-       like yesterday. The birthday rows keep their normal styling. */
+       look as the .peak-rmhc strip, so Recognition stays on screen
+       during peaks too. Home Box 4 keeps its layout; only the thank-you
+       line turns bold gold (#FFD54F), like yesterday. The birthday rows
+       keep their normal styling.
+       Dec 7 (Brad): the Peak Mode strip carries ONLY the three peak
+       OEPE lines (Breakfast / Lunch / Dinner) — no people's names and
+       nothing else. The Kayla / Amanda thank-you rows stay on Home's
+       Box 4 only. */
     .boxes-row .info-box.ib-box-recog .recog-row.recog-thanks {
       color: #FFD54F;
       font-weight: 800;
@@ -3883,7 +3887,7 @@
     }
     .peak-recog-track {
       display: inline-flex; white-space: nowrap; will-change: transform;
-      animation: recog-scroll 45s linear infinite;
+      animation: recog-scroll 30s linear infinite;
     }
     .peak-recog-set {
       display: inline-flex; align-items: center; gap: 18px; padding-right: 18px;
@@ -4170,10 +4174,6 @@
                 <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
                 <span class="peak-recog-bday">Dinner team &mdash; 133 OEPE yesterday. Let&rsquo;s work on it today.</span>
                 <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
-                <span class="peak-recog-bday">Kayla &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</span>
-                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
-                <span class="peak-recog-bday">Amanda &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</span>
-                <span class="peak-recog-sep" aria-hidden="true">&middot;</span>
               </span>
               <span class="peak-recog-set" aria-hidden="true">
                 <span class="peak-recog-thanks">Great job Breakfast team &mdash; 102 OEPE yesterday!</span>
@@ -4181,10 +4181,6 @@
                 <span class="peak-recog-bday">Lunch team &mdash; 140 OEPE yesterday. Let&rsquo;s work on it today.</span>
                 <span class="peak-recog-sep">&middot;</span>
                 <span class="peak-recog-bday">Dinner team &mdash; 133 OEPE yesterday. Let&rsquo;s work on it today.</span>
-                <span class="peak-recog-sep">&middot;</span>
-                <span class="peak-recog-bday">Kayla &mdash; sent the cleaning pics at close. Thank you! (Nov 17)</span>
-                <span class="peak-recog-sep">&middot;</span>
-                <span class="peak-recog-bday">Amanda &mdash; sent the closing cleaning pics. Thank you! (Nov 19)</span>
                 <span class="peak-recog-sep">&middot;</span>
               </span>
             </div>
