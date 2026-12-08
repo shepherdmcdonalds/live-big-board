@@ -4365,9 +4365,9 @@
         }
         var VIEW_ORDER = ["off", "seven", "promo", "food", "mcflurry", "peak"];
         var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", food: "Food Cost", seven: "6 to 10", mcflurry: "McFlurry", peak: "Peak" };
-        var ROT_ORDER = ["off", "mcflurry", "seven", "promo", "food"];
-        var ROT_DURATIONS = { off: 60000, seven: 60000, promo: 60000, food: 60000, mcflurry: 60000 };
-        var ROT_ORDER_POST = ["off", "mcflurry", "seven", "promo", "food"];
+        var ROT_ORDER = ["off", "mcflurry", "seven", "food"];
+        var ROT_DURATIONS = { off: 60000, mcflurry: 40000, seven: 40000, food: 40000 };
+        var ROT_ORDER_POST = ["off", "mcflurry", "seven", "food"];
         var PEAK_ROT_ORDER = ["peak", "off"];
         var PEAK_ROT_DURATIONS = { peak: 120000, off: 120000 };
         function rotOrderFor(d) {
