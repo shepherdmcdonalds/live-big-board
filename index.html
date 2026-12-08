@@ -4279,11 +4279,12 @@
         var appliedMode = null;
         /* Auto-rotation (signage): outside peak windows, the rotation
            runs three screens in order — Home, the DAR (6 to 10), and
-           Promotions — and Game Time still owns the screen during peak
-           windows (peak-window takeover only, never a rotation step).
+           Promotions. During peak windows, the rotation alternates
+           between Game Time (Peak) and Home only.
            Food Cost stays out of the swap (manual buttons / arrows only).
-           Per-view dwell: Home, DAR, and Promotions 1 minute each —
-           see ROT_DURATIONS.
+           Per-view dwell: outside peaks, Home, DAR, and Promotions
+           1 minute each — see ROT_DURATIONS. During peaks, Game Time
+           and Home 2 minutes each — see PEAK_ROT_DURATIONS.
            Any manual choice sets an override, which pauses rotation until
            the next peak-window change or a reload. */
         var prevAuto = null;        // last seen auto mode, to spot window changes
@@ -4299,6 +4300,8 @@
         var ROT_ORDER = ["off", "seven", "promo"];
         var ROT_DURATIONS = { off: 60000, seven: 60000, promo: 60000 };
         var ROT_ORDER_POST = ["off", "seven", "promo"];
+        var PEAK_ROT_ORDER = ["peak", "off"];
+        var PEAK_ROT_DURATIONS = { peak: 120000, off: 120000 };
         function rotOrderFor(d) {
           return ROT_ORDER_POST;
         }
@@ -4320,6 +4323,24 @@
           var acc = 0;
           for (var j = 0; j < order.length; j++) {
             var dur = ROT_DURATIONS[order[j]] || 30000;
+            if (pos < acc + dur) return order[j];
+            acc += dur;
+          }
+          return order[order.length - 1];
+        }
+        /* Wall-clock peak rotation: same midnight-anchored method as the
+           off-peak rotation, alternating Game Time and Home at 2 minutes
+           each — so a reload during a peak lands on the due view. */
+        function peakRotationViewFor(d) {
+          var order = PEAK_ROT_ORDER;
+          var total = 0;
+          for (var i = 0; i < order.length; i++) total += (PEAK_ROT_DURATIONS[order[i]] || 120000);
+          if (total <= 0 || order.length === 0) return "peak";
+          var midnight = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0, 0);
+          var pos = (d.getTime() - midnight.getTime()) % total;
+          var acc = 0;
+          for (var j = 0; j < order.length; j++) {
+            var dur = PEAK_ROT_DURATIONS[order[j]] || 120000;
             if (pos < acc + dur) return order[j];
             acc += dur;
           }
@@ -4536,7 +4557,7 @@
             mode = override; // manual choice: rotation paused, hold this view
           } else if (am === "peak") {
             celebBreakId = -1;
-            mode = "peak"; // peak windows own the screen, no rotation
+            mode = peakRotationViewFor(now); // peaks: alternate Game Time / Home, 2 min each
           } else {
             celebBreakId = -1;
             mode = rotationViewFor(now);
