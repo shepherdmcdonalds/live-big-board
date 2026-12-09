@@ -3848,11 +3848,30 @@
 .night-banner-flash{animation:nightFlash 1s linear infinite}
 @keyframes nightFlash{0%,49%{background:#e8222d}50%,100%{background:#FFC72C}}
 .night-banner-gold{background:#FFC72C}
+.night-phase-d .night-banner{margin-bottom:10px;padding:8px 14px 10px}
+.night-phase-d .nb-main{font-size:46px}
+.night-phase-d .night-phase-title{margin-bottom:8px}
+.night-phase-d .night-check{gap:7px}
+.night-phase-d .night-deck-scrub{margin-top:10px;padding:10px 14px}
+.night-phase-d .night-policy{padding-top:8px}
 @media (prefers-reduced-motion: reduce){.night-banner-flash{animation:none;background:#FFC72C}}
 .night-policy{margin-top:auto;padding-top:10px;font-weight:900;font-size:26px;color:#FFC72C;line-height:1.2}
 .night-deck-scrub{display:none;margin-top:12px;border:3px solid #FFC72C;border-radius:12px;padding:12px 16px;text-align:center;font-weight:900;font-size:32px;letter-spacing:.03em;color:#FFC72C;text-transform:uppercase}
 .night-deck-scrub.show{display:block}
 .night-footer{flex:0 0 auto;margin-top:12px;text-align:center;font-weight:800;font-size:22px;color:#c9cbd0}
+.night-photo-panel{display:none}
+.board[data-night-photo="on"] .night-photo-panel,.night-view[data-night-photo="on"] .night-photo-panel{display:flex;align-items:center;gap:18px;margin-top:auto;padding:10px 14px;background:#24262b;border:2px solid #FFC72C;border-radius:12px}
+.night-photo-img{flex:0 0 auto;width:164px;height:92px;max-height:92px;object-fit:cover;border:3px solid #FFC72C;border-radius:8px;background:#121316}
+.night-photo-text{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.night-photo-label{font-weight:900;font-size:20px;letter-spacing:.08em;color:#FFC72C;text-transform:uppercase;line-height:1}
+.night-photo-caption{font-weight:900;font-size:36px;line-height:1.05;color:#fff;text-transform:uppercase;margin-top:5px}
+.night-photo-note{margin-top:6px;font-weight:800;font-size:15px;letter-spacing:.06em;color:#9aa3b5;text-transform:uppercase}
+.board[data-night-photo="on"] .night-phase-a .night-check,.night-view[data-night-photo="on"] .night-phase-a .night-check{gap:5px}
+.board[data-night-photo="on"] .night-phase-a .night-check li,.night-view[data-night-photo="on"] .night-phase-a .night-check li{padding-top:5px;padding-bottom:5px}
+.board[data-night-photo="on"] .night-phase-a .night-phase-title,.night-view[data-night-photo="on"] .night-phase-a .night-phase-title{margin-bottom:7px}
+html.stacked .board[data-night-photo="on"] .night-photo-panel,html.stacked .night-view[data-night-photo="on"] .night-photo-panel{flex-wrap:wrap}
+html.stacked .night-photo-img{width:100%;height:92px}
+html.stacked .night-photo-caption{font-size:26px}
 html.stacked .night-view{padding:16px}
 html.stacked .board.night-on .night-view{padding:16px 14px}
 html.stacked .night-title{font-size:36px;white-space:normal}
@@ -3865,6 +3884,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
 
 <style>
 @media (max-width: 1100px) {
+  .peak-recog { overflow: hidden; }
   .peak-recog-track { animation: none; }
   .peak-recog-set[aria-hidden="true"] { display: none; }
   .peak-recog-window { overflow: visible; }
@@ -4377,6 +4397,14 @@ html.stacked .night-banner .nb-main{font-size:34px}
                   <li>Start pre-close up front and in the kitchen — load dirty dishes on bun carts.</li>
                   <li>1 grill cleaned and turned off.</li>
                 </ol>
+                <div class="night-photo-panel">
+                  <img class="night-photo-img" src="assets/deep-clean.jpg" alt="Placeholder image of clean equipment — last night's closer photo will appear here" />
+                  <div class="night-photo-text">
+                    <div class="night-photo-label">LAST NIGHT'S DEEP CLEAN</div>
+                    <div class="night-photo-caption">THANK YOU, CLOSING TEAM!</div>
+                    <div class="night-photo-note">Placeholder photo — last night's real photo goes here</div>
+                  </div>
+                </div>
               </div>
               <div class="night-phase night-phase-b" data-phase="B">
                 <div class="night-banner night-banner-flash"><div class="nb-small">2 HOURS BEFORE CLOSE</div><div class="nb-main">START CONDENSING THE CABINET DOWN</div></div>
@@ -4400,11 +4428,13 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 </ol>
               </div>
               <div class="night-phase night-phase-d" data-phase="D">
+                <div class="night-banner night-banner-flash"><div class="nb-small">DON'T FORGET</div><div class="nb-main">PLUG IN THE FOOD SAFETY TABLET</div></div>
                 <div class="night-phase-title">CLOSE CREW — 3 CLOSERS</div>
                 <ol class="night-check">
                   <li>Grill closer needs to close down the other grill and put all the dishes back to where they go. Clean floors and wipe down everything.</li>
                   <li>Other grill closer needs to go on dishes. Shouldn&rsquo;t be too many dishes. Then needs to help grill closer.</li>
                   <li>Service closer needs to wipe down everything. Make sure everything is stocked, cleaned and put back where it belongs. Then help with dishes or help close grill.</li>
+                  <li>Clean the office and empty the trash in the office.</li>
                 </ol>
                 <div class="night-deck-scrub">DECK SCRUB THE FLOORS TONIGHT.</div>
                 <div class="night-policy">New policy: closers have 1 hour after close to finish and leave.</div>
