@@ -3862,6 +3862,16 @@ html.stacked .night-floor{font-size:26px}
 html.stacked .night-body{grid-template-columns:1fr}
 html.stacked .night-banner .nb-main{font-size:34px}
 </style>
+
+<style>
+@media (max-width: 1100px) {
+  .peak-recog-track { animation: none; }
+  .peak-recog-set[aria-hidden="true"] { display: none; }
+  .peak-recog-window { overflow: visible; }
+  .peak-recog-set { flex-wrap: wrap; row-gap: 2px; }
+  .peak-recog-thanks, .peak-recog-bday { font-size: 20px; }
+}
+</style>
 </head>
   <body>
     <div class="stage">
@@ -4681,7 +4691,13 @@ html.stacked .night-banner .nb-main{font-size:34px}
               } else if (!needTruck && truck) { truck.parentNode.removeChild(truck); }
             }
             var deck = board.querySelector(".night-deck-scrub");
-            if (deck) deck.classList.toggle("show", dow === 0 || dow === 2 || dow === 5);
+            if (deck && !window._nightDeckEl) { window._nightDeckEl = deck; window._nightDeckParent = deck.parentNode; window._nightDeckNext = deck.nextSibling; }
+            var isScrub = (dow === 0 || dow === 2 || dow === 5);
+            if (window._nightDeckEl) {
+              if (isScrub && !board.querySelector(".night-deck-scrub")) { window._nightDeckParent.insertBefore(window._nightDeckEl, window._nightDeckNext); window._nightDeckEl.classList.add("show"); }
+              else if (!isScrub && board.querySelector(".night-deck-scrub")) { window._nightDeckEl.parentNode.removeChild(window._nightDeckEl); }
+              else if (isScrub) { window._nightDeckEl.classList.add("show"); }
+            }
           } catch (e) {}
         }
         (function(){
