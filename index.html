@@ -1000,6 +1000,7 @@
          cells keep class "c-val dash" and stay neutral. TOTAL rows are
          excluded here and keep their marks and navy numbers, unchanged. */
       .board.peak-on .pg-row:not(.total) .c-val.val-good { color: #1e7d32; }
+.val-warn { color: #d97706; }
       .board.peak-on .pg-row:not(.total) .c-val.val-bad { color: #c62828; }
       /* TOTAL panel: strong gold/amber so it pops as "the score that counts"
          against the pale hour panels. Numbers stay navy, check marks stay green. */
@@ -4117,6 +4118,19 @@ html.stacked .night-banner .nb-main{font-size:34px}
                   <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
                 </div>
               </div>
+              <div class="peak-card" data-peak="snack">
+                <div class="peak-head">
+                  <span class="p-name">Snack</span>
+                  <span class="live-badge">LIVE</span>
+                  <span class="p-hours">2&ndash;4 PM</span>
+                </div>
+                <div class="peak-grid">
+                  <div class="pg-row col-head"><span>Hour</span><span style="text-align:center">OEPE</span></div>
+                  <div class="pg-row" data-start="14" data-end="15"><span class="c-hour">2&ndash;3</span><span class="c-val up-next">Up next</span></div>
+                  <div class="pg-row" data-start="15" data-end="16"><span class="c-hour">3&ndash;4</span><span class="c-val up-next">Up next</span></div>
+                  <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span></div>
+                </div>
+              </div>
               <div class="peak-card" data-peak="dinner">
                 <div class="peak-head">
                   <span class="p-name">Dinner</span>
@@ -4185,26 +4199,21 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <p>What&rsquo;s new, what&rsquo;s ending, what to push</p>
           </div>
           <div class="promo-cols">
-            <div class="promo-col ending">
-              <div class="promo-col-head">Ending Soon</div>
-              <div class="promo-item"><strong class="pi-title">McRib LTO &middot; LOCAL</strong><span class="pi-date">Ends Sun Nov 29</span></div>
-              <div class="promo-item"><strong class="pi-title">$8 QPC EVM &middot; NATIONAL</strong><span class="pi-date">Ends Sun Nov 29</span></div>
-            </div>
             <div class="promo-col starting">
-              <div class="promo-col-head">Starting Soon</div>
-              <div class="promo-item"><strong class="pi-title">Digital Accelerators &middot; LOCAL</strong><span class="pi-date">Mon Nov 23 &ndash; Jan 31</span></div>
-              <div class="promo-item"><strong class="pi-title">$.99 any size Frozen Carbonated Beverages</strong><span class="pi-date">Mon Nov 23 &ndash; Fri Dec 11</span></div>
-              <div class="promo-item"><strong class="pi-title">Home Alone Meal &middot; NATIONAL</strong><span class="pi-date">Tue Dec 1 &ndash; Sun Dec 27</span></div>
+              <div class="promo-col-head">OPNAD Campaigns</div>
+              <div class="promo-item"><strong class="pi-title">$8 Big Mac &amp; 10pc McNuggets EVM &middot; OPNAD</strong><span class="pi-date">Dec 29 &ndash; Jan 31</span></div>
+              <div class="promo-item"><strong class="pi-title">$5 SME EVM (w/ local Iced Coffee option) &middot; OPNAD</strong><span class="pi-date">Dec 29 &ndash; Feb 21</span></div>
+              <div class="promo-item"><strong class="pi-title">Taste &amp; Quality | Cowboy Ranch LTO (Retail only) &middot; OPNAD</strong><span class="pi-date">Feb 2 &ndash; Apr 25</span></div>
+              <div class="promo-item"><strong class="pi-title">McValue 3.0 Launch (pending) &middot; OPNAD</strong><span class="pi-date">Feb 22 &ndash; Mar 28</span></div>
+              <div class="promo-item"><strong class="pi-title">$5 McChicken / $6 McDouble / $7 Daily Double Meal Deals &middot; OPNAD</strong><span class="pi-date">Through August</span></div>
             </div>
             <div class="promo-col sustaining">
-              <div class="promo-col-head">Sustaining</div>
-              <div class="promo-item"><strong class="pi-title">$5 Sausage McMuffin with Egg EVM &middot; NATIONAL</strong><span class="pi-date">Through Feb 21</span></div>
-              <div class="promo-item"><strong class="pi-title">Happy Meal #10 Pok&eacute;mon 30th</strong><span class="pi-date">Through Dec 14</span></div>
-              <div class="promo-item"><strong class="pi-title">Beverage Rehit LTO</strong><span class="pi-date">Through Dec 27</span></div>
-              <div class="promo-item"><strong class="pi-title">Holiday Pie &middot; LOCAL</strong><span class="pi-date">Through Dec 28</span></div>
-              <div class="promo-item"><strong class="pi-title">Adv. Meal Deals</strong><span class="pi-date">AM $4 &middot; ROD $5 McChicken / $6 McDouble / $7 Daily Double</span></div>
-              <div class="promo-item"><strong class="pi-title">McValue 10 Under $3 Menu</strong></div>
-              <div class="promo-item"><strong class="pi-title">Shareables &middot; LOCAL</strong><span class="pi-date">$14.99 / $18.99 / $19.99</span></div>
+              <div class="promo-col-head">Local</div>
+              <div class="promo-item"><strong class="pi-title">2 for $6 Mix &amp; Match &mdash; Egg McMuffin, SME &amp; SEC McGriddles &middot; LOCAL</strong><span class="pi-date">February &middot; Breakfast</span></div>
+              <div class="promo-item"><strong class="pi-title">2 for $7 Mix &amp; Match &mdash; 10pc McNuggets + Big Mac &middot; LOCAL</strong><span class="pi-date">February</span></div>
+              <div class="promo-item"><strong class="pi-title">New FCB Mix &middot; LOCAL</strong><span class="pi-date">March &middot; Beverages</span></div>
+              <div class="promo-item"><strong class="pi-title">3 Local Wallet Offers + Flash Offers &middot; LOCAL</strong><span class="pi-date">All Quarter &middot; Digital</span></div>
+              <div class="promo-item"><strong class="pi-title">$18.99 40pc McNuggets + 2 Large Fries | $16.99 2 CB, 2 MF + 20pc McNuggets &middot; LOCAL</strong><span class="pi-date">Through January 2028</span></div>
             </div>
           </div>
         </section>
@@ -4535,7 +4544,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
         board.focus({ preventScroll: true });
 
         /* ---------- Mode system: clock-driven auto-flip + manual override ----------
-           Peak windows (local time): 7:00-9:00 AM, 11:00 AM-2:00 PM, 5:00-7:00 PM.
+           Peak windows (local time): 7:00-9:00 AM, 11:00 AM-2:00 PM, 2:00-4:00 PM (Snack, OEPE only), 5:00-7:00 PM.
            The toggle overrides until the next automatic window change or a reload. */
         var override = null;      // "peak" | "off" | "promo" | null
         var overrideStamp = null; // auto mode at the moment the override was set
@@ -4750,13 +4759,14 @@ html.stacked .night-banner .nb-main{font-size:34px}
 
         function autoMode(d) {
           var mins = d.getHours() * 60 + d.getMinutes();
-          var peak = (mins >= 420 && mins < 540) || (mins >= 660 && mins < 840) || (mins >= 1020 && mins < 1140);
+          var peak = (mins >= 420 && mins < 540) || (mins >= 660 && mins < 840) || (mins >= 840 && mins < 960) || (mins >= 1020 && mins < 1140);
           return peak ? "peak" : "off";
         }
         function currentPeakName(d) {
           var mins = d.getHours() * 60 + d.getMinutes();
           if (mins >= 420 && mins < 540) return "breakfast";
           if (mins >= 660 && mins < 840) return "lunch";
+          if (mins >= 840 && mins < 960) return "snack";
           if (mins >= 1020 && mins < 1140) return "dinner";
           return null;
         }
