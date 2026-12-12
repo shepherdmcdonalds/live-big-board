@@ -3953,7 +3953,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
            are plain dollars only (no highlight, no check/X); only the
            TOTAL row's RMHC cell carries .rmhc-total, so only it joins
            the warning highlight. -->
-      <div class="board" id="board" data-rmhc-warning="off" tabindex="0" aria-label="Live Big Board scoreboard">
+      <div class="board" id="board" data-rmhc-warning="on" tabindex="0" aria-label="Live Big Board scoreboard">
 
         <div class="snow" aria-hidden="true"></div>
 
@@ -4072,7 +4072,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <div class="info-box ib-box-mtd">
               <div class="ib-head">RMHC + MTD Operations</div>
               <div class="ib-body">
-                <div class="ib-rmhc-combined"><div class="rc-today">RMHC Today <strong class="rmhc-total">$18.45</strong></div></div>
+                <div class="ib-rmhc-combined"><div class="rc-today">RMHC Today <strong class="rmhc-total">$21.11</strong></div></div>
                 <div class="ib-line" style="background: #fbe9a8; border: 2px solid #c9a227; border-radius: 10px; padding: 3px 12px 4px; color: #E8222D; font-weight: 700;">RMHC &mdash; Yesterday $120.46 &middot; MTD $1,053 &middot; Pace $72.35/day needed</div>
                 <div class="ib-line">Food Over Base <strong>2.21%</strong> vs target 2.75% (Dec 1&ndash;11) <span class="ok">&#10003;</span></div>
                 <div class="ib-line" style="color: #ffffff; font-weight: 700;">MTD Sales down <span style="color: #1e7d32;">3.8%</span> vs last year</div>
@@ -4105,7 +4105,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">89 <span class="ok">&#10003;</span></div>
+                <div class="t-value">77 <span class="ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
@@ -4145,7 +4145,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 </div>
                 <div class="peak-grid">
                   <div class="pg-row col-head"><span>Hour</span><span style="text-align:center">OEPE</span><span style="text-align:center">R2P</span><span style="text-align:center">KVS</span><span style="text-align:center">Side 2</span></div>
-                  <div class="pg-row" data-start="11" data-end="12"><span class="c-hour">11&ndash;12</span><span class="c-val up-next">Up next</span></div>
+                  <div class="pg-row inprogress" data-start="11" data-end="12"><span class="c-hour">11&ndash;12</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
                   <div class="pg-row" data-start="12" data-end="13"><span class="c-hour">12&ndash;1</span><span class="c-val up-next">Up next</span></div>
                   <div class="pg-row" data-start="13" data-end="14"><span class="c-hour">1&ndash;2</span><span class="c-val up-next">Up next</span></div>
                   <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
@@ -4215,7 +4215,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
         <section class="peak-rmhc" aria-label="RMHC today">
           <div class="peak-rmhc-main">
             <span class="peak-rmhc-label">RMHC Today</span>
-            <span class="peak-rmhc-value rmhc-total">$18.45</span>
+            <span class="peak-rmhc-value rmhc-total">$21.11</span>
           </div>
         </section>
 
@@ -4360,7 +4360,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value">89 <span class="ok">&#10003;</span></div>
+                <div class="t-value">77 <span class="ok">&#10003;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
@@ -4375,7 +4375,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">All Net +/&minus; %</div>
-                <div class="t-value"><span class="c-val val-good">9.59%</span></div>
+                <div class="t-value"><span class="c-val val-good">3.14%</span></div>
               </div>
             </div>
           </section>
@@ -4386,8 +4386,8 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <div class="seven-row"><span class="c-hour">7&ndash;8 AM</span><span class="c-val">111 <span class="mark ok">&#10003;</span></span><span class="c-val">51 <span class="mark ok">&#10003;</span></span><span class="c-val">53 <span class="mark bad">&#10007;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">20.69%</span><span class="c-val">$2.26</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 AM</span><span class="c-val">108 <span class="mark ok">&#10003;</span></span><span class="c-val">71 <span class="mark ok">&#10003;</span></span><span class="c-val">50 <span class="mark ok">&#10003;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">38.78%</span><span class="c-val">$3.47</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 AM</span><span class="c-val">102 <span class="mark ok">&#10003;</span></span><span class="c-val">111 <span class="mark bad">&#10007;</span></span><span class="c-val">45 <span class="mark ok">&#10003;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">11.58%</span><span class="c-val">$11.58</span></div>
-            <div class="seven-row inprogress"><span class="c-hour">10&ndash;11 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val">$18.45</span></div>
-            <div class="seven-row"><span class="c-hour">11 AM&ndash;12 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row"><span class="c-hour">10&ndash;11 AM</span><span class="c-val">105 <span class="mark ok">&#10003;</span></span><span class="c-val">13 <span class="mark ok">&#10003;</span></span><span class="c-val">53 <span class="mark bad">&#10007;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">11.04%</span><span class="c-val">$18.45</span></div>
+            <div class="seven-row inprogress"><span class="c-hour">11 AM&ndash;12 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val">$21.11</span></div>
             <div class="seven-row"><span class="c-hour">12&ndash;1 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">1&ndash;2 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">2&ndash;3 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
@@ -4398,12 +4398,12 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">108 <span class="mark ok">&#10003;</span></span><span class="c-val">89 <span class="mark ok">&#10003;</span></span><span class="c-val">52 <span class="mark bad">&#10007;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">9.59%</span><span class="c-val rmhc-total">$18.45</span></div>
+            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">108 <span class="mark ok">&#10003;</span></span><span class="c-val">77 <span class="mark ok">&#10003;</span></span><span class="c-val">52 <span class="mark bad">&#10007;</span></span><span class="c-val">100% <span class="mark ok">&#10003;</span></span><span class="c-val val-good">3.14%</span><span class="c-val rmhc-total">$21.11</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
             <div class="seven-rmhc-main">
               <span class="seven-rmhc-label">RMHC Today</span>
-              <span class="seven-rmhc-value rmhc-total">$18.45</span>
+              <span class="seven-rmhc-value rmhc-total">$21.11</span>
             </div>
           </div>
           <p class="seven-note"><span class="ok">&#10003;</span> = on target &middot; OEPE 130 or under &middot; R2P under 100 &middot; KVS 50 or under &middot; Healthy Usage 75% or more</p>
