@@ -3933,6 +3933,100 @@ html.stacked .night-banner .nb-main{font-size:34px}
   .peak-recog-thanks, .peak-recog-bday { font-size: 20px; }
 }
 </style>
+<style>
+  /* ===== BOX 3 BEIGE CARDS (Dec 19, Brad approved mockup; compacted
+     same day after the audit found the taller stack clipped the peaks
+     table's Dinner and Snack rows): the top of the RMHC + MTD
+     Operations box is beige cards on the box's dark background —
+     RMHC full width on top, then MTD SALES and FOOD COST side by side
+     in one two-column row — each with a small gold-brown caps label,
+     big bold navy figures, and a smaller second line, so all three
+     blocks read the same easy way. Card padding, type sizes, line
+     heights, and gaps are tightened, and the peaks table's cell
+     padding drops one more step, so the three cards plus the complete
+     peaks table (header, Breakfast, Lunch, Dinner, Snack 2–4 PM) fit
+     the box's allotted height with nothing clipped. No values change.
+     The RMHC card keeps the .ib-rmhc-combined class, so the
+     data-rmhc-warning flash on #board (rmhcWarnFlash) and the fills'
+     .rmhc-total hook behave exactly as before; only its paint is
+     restated here to the approved beige. Scoped to Box 3 only. ===== */
+  .board .boxes-row .info-box.ib-box-mtd .ib-body { gap: 4px; justify-content: flex-start; }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card {
+    background: #f7ecd2;
+    border: 2px solid #dcc98f;
+    border-radius: 10px;
+    padding: 3px 12px 4px;
+    color: #10263f;
+    font-variant-numeric: tabular-nums;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .stacked .board .boxes-row .info-box.ib-box-mtd .mtd-card-row { grid-template-columns: 1fr; }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-label {
+    font-family: "Barlow", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8c6d1f;
+    line-height: 1.05;
+    margin-bottom: 0;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-big {
+    font-family: "Barlow Condensed", "Liberation Sans Narrow", "Arial Narrow", "Barlow", sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.02;
+    color: #10263f;
+    white-space: nowrap;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-big .mtd-card-small {
+    font-size: 18px;
+    font-weight: 600;
+    color: #44586e;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-big .ok { color: #1e7d32; font-weight: 800; }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-sub {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.08;
+    color: #33475e;
+    margin-top: 0;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .mtd-card-sub .mtd-pace { color: #c62828; font-weight: 800; }
+  /* RMHC card: restate the old combined band's paint to the card beige;
+     its Today line keeps the band's large size, a step down so the
+     three cards plus the peaks table keep the box's fit. */
+  .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined.mtd-card {
+    background: #f7ecd2;
+    border: 2px solid #dcc98f;
+    border-radius: 10px;
+    padding: 3px 12px 4px;
+    color: #10263f;
+  }
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined.mtd-card { padding: 3px 12px 4px; }
+  .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined .rc-today {
+    font-size: 29px;
+    line-height: 1;
+    color: #10263f;
+    white-space: nowrap;
+  }
+  .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined .rc-today strong,
+  .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined .rmhc-total { color: #10263f; }
+  /* One more step off the peaks table's vertical cell padding (desktop
+     and TV only) so the full table clears the box's bottom edge. */
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-peaks thead th { padding-top: 1px; padding-bottom: 1px; }
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-peaks tbody th,
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-peaks tbody td { padding-top: 1px; padding-bottom: 1px; }
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-peaks th,
+  html:not(.stacked) .board .boxes-row .info-box.ib-box-mtd .ib-peaks td { padding-left: 8px; padding-right: 8px; }
+  .stacked .board .boxes-row .info-box.ib-box-mtd .mtd-card-big { font-size: 24px; white-space: normal; }
+  .stacked .board .boxes-row .info-box.ib-box-mtd .ib-rmhc-combined .rc-today { font-size: 27px; white-space: normal; }
+  .stacked .board .boxes-row .info-box.ib-box-mtd .mtd-card-sub { font-size: 16px; }
+</style>
 </head>
   <body>
     <div class="stage">
@@ -4071,10 +4165,22 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <div class="info-box ib-box-mtd">
               <div class="ib-head">RMHC + MTD Operations</div>
               <div class="ib-body">
-                <div class="ib-rmhc-combined"><div class="rc-today">RMHC Today <strong class="rmhc-total">$26.16</strong></div></div>
-                <div class="ib-line" style="background: #fbe9a8; border: 2px solid #c9a227; border-radius: 10px; padding: 3px 12px 4px; color: #E8222D; font-weight: 700;">RMHC &mdash; Yesterday $99.95 &middot; MTD $1,671 &middot; Pace $63.77/day needed</div>
-                <div class="ib-line">Food Over Base <strong>2.28%</strong> vs 3.00% target (Dec 1&ndash;18) <span class="ok">&#10003;</span></div>
-                <div class="ib-line" style="color: #ffffff; font-weight: 700;">MTD Sales down <span style="color: #1e7d32;">0.3%</span> vs last year</div>
+                <div class="mtd-card ib-rmhc-combined">
+                  <div class="mtd-card-label">RMHC</div>
+                  <div class="rc-today">Today <strong class="rmhc-total">$26.16</strong></div>
+                  <div class="mtd-card-sub">Yesterday $99.95 &middot; MTD $1,671 &middot; <span class="mtd-pace">Pace $63.77/day needed</span></div>
+                </div>
+                <div class="mtd-card-row">
+                <div class="mtd-card">
+                  <div class="mtd-card-label">MTD Sales</div>
+                  <div class="mtd-card-big">Down 0.3% <span class="mtd-card-small">vs last year</span></div>
+                </div>
+                <div class="mtd-card">
+                  <div class="mtd-card-label">Food Cost</div>
+                  <div class="mtd-card-big">Food Over Base 2.28% <span class="ok">&#10003;</span></div>
+                  <div class="mtd-card-sub">vs 3.00% target &middot; Dec 1&ndash;18</div>
+                </div>
+                </div>
                 <table class="ib-peaks" aria-label="MTD peak averages through Dec 18">
                   <thead>
                     <tr><th scope="col">Peak</th><th scope="col">OEPE</th><th scope="col">R2P</th><th scope="col">KVS</th><th scope="col">Side 2</th></tr>
@@ -4083,7 +4189,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
                     <tr><th scope="row">Breakfast</th><td>103 <span class="ok">&#10003;</span></td><td>49 <span class="ok">&#10003;</span></td><td>34 <span class="ok">&#10003;</span></td><td>87% <span class="ok">&#10003;</span></td></tr>
                     <tr><th scope="row">Lunch</th><td>105 <span class="ok">&#10003;</span></td><td>52 <span class="ok">&#10003;</span></td><td>40 <span class="ok">&#10003;</span></td><td>92% <span class="ok">&#10003;</span></td></tr>
                     <tr><th scope="row">Dinner</th><td>126 <span class="ok">&#10003;</span></td><td>53 <span class="ok">&#10003;</span></td><td>38 <span class="ok">&#10003;</span></td><td>95% <span class="ok">&#10003;</span></td></tr>
-                    <tr><th scope="row">Snack</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+                    <tr><th scope="row">Snack <span style="font-size:14px;font-weight:700;color:#5a6478">2&ndash;4 PM</span></th><td>117 <span class="ok">&#10003;</span></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
                   </tbody>
                 </table>
               </div>
