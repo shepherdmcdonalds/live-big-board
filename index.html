@@ -4073,7 +4073,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
            are plain dollars only (no highlight, no check/X); only the
            TOTAL row's RMHC cell carries .rmhc-total, so only it joins
            the warning highlight. -->
-      <div class="board" id="board" data-rmhc-warning="off" tabindex="0" aria-label="Live Big Board scoreboard">
+      <div class="board" id="board" data-rmhc-warning="on" tabindex="0" aria-label="Live Big Board scoreboard">
 
         <div class="snow" aria-hidden="true"></div>
 
@@ -4241,12 +4241,12 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value dash">&mdash;</div>
+                <div class="t-value val-bad">1801<span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS Time Per GC</div>
-                <div class="t-value dash">&mdash;</div>
+                <div class="t-value val-bad">1801<span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
               <div class="total-tile">
@@ -4268,9 +4268,9 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 </div>
                 <div class="peak-grid">
                   <div class="pg-row col-head"><span>Hour</span><span style="text-align:center">OEPE</span><span style="text-align:center">R2P</span><span style="text-align:center">KVS</span><span style="text-align:center">Side 2</span></div>
-                  <div class="pg-row" data-start="7" data-end="8"><span class="c-hour">7&ndash;8</span><span class="c-val up-next">Up next</span></div>
-                  <div class="pg-row" data-start="8" data-end="9"><span class="c-hour">8&ndash;9</span><span class="c-val up-next">Up next</span></div>
-                  <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row" data-start="7" data-end="8"><span class="c-hour">7&ndash;8</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row" data-start="8" data-end="9"><span class="c-hour">8&ndash;9</span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">1802</span><span class="c-val val-bad">1801</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val">1802 <span class="bad">&#10007;</span></span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val dash">&mdash;</span></div>
                 </div>
               </div>
               <div class="peak-card" data-peak="lunch">
@@ -4281,9 +4281,9 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 </div>
                 <div class="peak-grid">
                   <div class="pg-row col-head"><span>Hour</span><span style="text-align:center">OEPE</span><span style="text-align:center">R2P</span><span style="text-align:center">KVS</span><span style="text-align:center">Side 2</span></div>
-                  <div class="pg-row" data-start="11" data-end="12"><span class="c-hour">11&ndash;12</span><span class="c-val up-next">Up next</span></div>
-                  <div class="pg-row" data-start="12" data-end="13"><span class="c-hour">12&ndash;1</span><span class="c-val up-next">Up next</span></div>
-                  <div class="pg-row" data-start="13" data-end="14"><span class="c-hour">1&ndash;2</span><span class="c-val up-next">Up next</span></div>
+                  <div class="pg-row" data-start="11" data-end="12"><span class="c-hour">11&ndash;12</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row" data-start="12" data-end="13"><span class="c-hour">12&ndash;1</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row" data-start="13" data-end="14"><span class="c-hour">1&ndash;2</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
                   <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
                 </div>
               </div>
@@ -4295,8 +4295,8 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 </div>
                 <div class="peak-grid">
                   <div class="pg-row col-head"><span>Hour</span><span style="text-align:center">OEPE</span></div>
-                  <div class="pg-row" data-start="14" data-end="15"><span class="c-hour">2&ndash;3</span><span class="c-val up-next">Up next</span></div>
-                  <div class="pg-row" data-start="15" data-end="16"><span class="c-hour">3&ndash;4</span><span class="c-val up-next">Up next</span></div>
+                  <div class="pg-row" data-start="14" data-end="15"><span class="c-hour">2&ndash;3</span><span class="c-val dash">&mdash;</span></div>
+                  <div class="pg-row" data-start="15" data-end="16"><span class="c-hour">3&ndash;4</span><span class="c-val dash">&mdash;</span></div>
                   <div class="pg-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span></div>
                 </div>
               </div>
@@ -4493,12 +4493,12 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">R2P</div>
-                <div class="t-value dash">&mdash;</div>
+                <div class="t-value val-bad">1801<span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target under 100</div>
               </div>
               <div class="total-tile">
                 <div class="t-label">KVS Time Per GC</div>
-                <div class="t-value dash">&mdash;</div>
+                <div class="t-value val-bad">1801<span class="t-mark bad">&#10007;</span></div>
                 <div class="t-cap">Target 50 or less</div>
               </div>
               <div class="total-tile">
@@ -4508,30 +4508,30 @@ html.stacked .night-banner .nb-main{font-size:34px}
               </div>
               <div class="total-tile">
                 <div class="t-label">All Net +/&minus; %</div>
-                <div class="t-value dash">&mdash;</div>
+                <div class="t-value val-bad">-97.77%</div>
               </div>
             </div>
           </section>
 
           <div class="seven-card">
             <div class="seven-row col-head"><span class="c-hour">Hour</span><span class="c-val">OEPE</span><span class="c-val">R2P</span><span class="c-val">KVS</span><span class="c-val">Healthy Usage %</span><span class="c-val">All Net +/&minus; %</span><span class="c-val">RMHC</span></div>
-            <div class="seven-row"><span class="c-hour">6&ndash;7 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">7&ndash;8 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">8&ndash;9 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">9&ndash;10 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row"><span class="c-hour">6&ndash;7 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-100.00%</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row"><span class="c-hour">7&ndash;8 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-100.00%</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row"><span class="c-hour">8&ndash;9 AM</span><span class="c-val dash">&mdash;</span><span class="c-val">1802 <span class="bad">&#10007;</span></span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-96.96%</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row"><span class="c-hour">9&ndash;10 AM</span><span class="c-val dash">&mdash;</span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-95.33%</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">10&ndash;11 AM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">11 AM&ndash;12 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">12&ndash;1 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">1&ndash;2 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">2&ndash;3 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">3&ndash;4 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">4&ndash;5 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
+            <div class="seven-row inprogress"><span class="c-hour">4&ndash;5 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val">$0.00</span></div>
             <div class="seven-row"><span class="c-hour">5&ndash;6 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">6&ndash;7 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val rmhc-total">$0.00</span></div>
+            <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val dash">&mdash;</span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val">1801 <span class="bad">&#10007;</span></span><span class="c-val dash">&mdash;</span><span class="c-val val-bad">-97.77%</span><span class="c-val rmhc-total">$0.00</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
             <div class="seven-rmhc-main">
