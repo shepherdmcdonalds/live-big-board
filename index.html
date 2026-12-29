@@ -1565,6 +1565,161 @@
       .board.promo-on .promo-col-head { font-size: 36px; padding: 6px 12px; border-radius: 9px; }
       .board.promo-on .promo-item { padding: 10px 20px; border-radius: 10px; }
 
+      /* ---------- COWBOY RANCH view — western LTO screen (AAG facts only) ---------- */
+      .cowboy-view { display: none; }
+      .board.cowboy-on .cowboy-view {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        min-height: 0;
+        margin: 4px 110px 0;
+        gap: 14px;
+      }
+      .board.cowboy-on main,
+      .board.cowboy-on .wins,
+      .board.cowboy-on footer { display: none; }
+      .board.cowboy-on > .totals-sec { display: none; }
+      html:not(.stacked) .board.cowboy-on .cowboy-view { margin-left: 148px; margin-right: 148px; }
+      .board.cowboy-on .lights { display: none; }
+      .board.cowboy-on .mock-tools { display: none; }
+      .board.cowboy-on:not(.peak-on):not(.promo-on) header { padding: 3px 40px; }
+      .board.cowboy-on:not(.peak-on):not(.promo-on) .brand h1 { font-size: 31px; }
+      .board.cowboy-on:not(.peak-on):not(.promo-on) .brand p { font-size: 24px; margin-top: 1px; }
+      .board.cowboy-on:not(.peak-on):not(.promo-on) .clock-time { font-size: 30px; }
+      .board.cowboy-on:not(.peak-on):not(.promo-on) .clock-date { font-size: 24px; margin-top: 2px; }
+      .stacked .board.cowboy-on .cowboy-view { margin: 10px 14px 0; }
+      .cowboy-head {
+        flex: 0 0 auto;
+        background: linear-gradient(180deg, #6b3a1e 0%, #2b1a0e 100%);
+        color: #f9eed2;
+        border-radius: 14px;
+        border-bottom: 6px solid var(--gold);
+        padding: 14px 40px 16px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 32px;
+        box-shadow: var(--shadow);
+      }
+      .cowboy-head h2 {
+        margin: 0;
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 88px;
+        letter-spacing: 0.05em;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #f4e3ba;
+      }
+      .cowboy-head p {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--gold-soft);
+        text-align: right;
+      }
+      .cowboy-flavor {
+        flex: 0 0 auto;
+        margin: 0;
+        background: #f9eed2;
+        border: 2px solid #eedcae;
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 14px 30px;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: #2b1a0e;
+        text-align: center;
+      }
+      .cowboy-flavor strong { color: #6b3a1e; }
+      .cowboy-cards {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
+      }
+      .cowboy-card {
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        border-top: 10px solid #6b3a1e;
+        padding: 22px 30px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .cowboy-card-name {
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 46px;
+        letter-spacing: 0.03em;
+        line-height: 1.05;
+        text-transform: uppercase;
+        color: #2b1a0e;
+      }
+      .cowboy-card ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .cowboy-card li {
+        font-size: 29px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--ink);
+        padding-left: 26px;
+        position: relative;
+      }
+      .cowboy-card li::before {
+        content: "\2605";
+        position: absolute;
+        left: 0;
+        color: var(--gold);
+      }
+      .cowboy-card li strong { color: #6b3a1e; font-weight: 800; }
+      .cowboy-card li.cowboy-bacon {
+        background: var(--red-deep);
+        color: #ffffff;
+        border-radius: 10px;
+        padding: 10px 16px 10px 42px;
+      }
+      .cowboy-card li.cowboy-bacon::before { left: 14px; color: var(--gold-soft); }
+      .cowboy-card li.cowboy-bacon strong { color: #ffffff; }
+      .cowboy-card li.cowboy-kvs {
+        margin-top: auto;
+        font-size: 25px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+      .cowboy-card li.cowboy-kvs::before { content: ""; }
+      .cowboy-strip {
+        flex: 0 0 auto;
+        background: linear-gradient(180deg, #6b3a1e 0%, #2b1a0e 100%);
+        border-radius: 12px;
+        border-top: 5px solid var(--gold);
+        color: #f9eed2;
+        display: flex;
+        justify-content: space-between;
+        gap: 28px;
+        padding: 14px 34px;
+        box-shadow: var(--shadow);
+      }
+      .cowboy-strip span {
+        font-family: "Barlow Condensed", "Barlow", sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .cowboy-strip span.cowboy-dates { color: var(--gold-soft); }
+
       /* ---------- FOOD COST view — WESTERN MOST WANTED POSTER ---------- */
       .food-view { display: none; }
       .board.food-on .food-view {
@@ -3171,14 +3326,14 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
     }
     /* Home header (no view class active): the translucent night bar. */
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on) header {
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.cowboy-on) header {
       background-color: rgba(6, 13, 24, .55);
       color: #f2f7fc;
     }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on) .clock-time { color: #bcd2e8; }
-    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on) .clock-date { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.cowboy-on) .clock-time { color: #bcd2e8; }
+    .board:not(.peak-on):not(.promo-on):not(.seven-on):not(.food-on):not(.cowboy-on) .clock-date { color: #bcd2e8; }
     /* Other pages' shared header: navy gradient under the candy trim. */
-    .board.promo-on header, .board.seven-on header, .board.food-on header {
+    .board.promo-on header, .board.seven-on header, .board.food-on header, .board.cowboy-on header {
       background-image: repeating-linear-gradient(45deg, #c62828 0 24px, #ffffff 24px 48px), linear-gradient(180deg, #12263f, #0a1728);
       background-size: 100% 16px, 100% 100%; background-position: top left, top left; background-repeat: no-repeat, no-repeat;
       background-color: transparent;
@@ -3789,7 +3944,7 @@
 .night-view{display:none}
 .board.night-on{background:#121316!important;color:#fff}
 .board.night-on .night-view{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;background:#121316;color:#fff;padding:22px 38px 14px;font-family:"Archivo","Barlow",system-ui,sans-serif;overflow:hidden}
-.board.night-on header,.board.night-on .banner,.board.night-on .lights,.board.night-on .garland-frame,.board.night-on main,.board.night-on .wins,.board.night-on footer,.board.night-on>.totals-sec,.board.night-on .promo-view,.board.night-on .food-view,.board.night-on .seven-view,.board.night-on .peak-recog,.board.night-on .peak-rmhc{display:none!important}
+.board.night-on header,.board.night-on .banner,.board.night-on .lights,.board.night-on .garland-frame,.board.night-on main,.board.night-on .wins,.board.night-on footer,.board.night-on>.totals-sec,.board.night-on .promo-view,.board.night-on .food-view,.board.night-on .seven-view,.board.night-on .cowboy-view,.board.night-on .peak-recog,.board.night-on .peak-rmhc{display:none!important}
 .night-header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:5px solid #FFC72C;padding-bottom:10px;flex:0 0 auto}
 .night-title{font-family:"Archivo","Barlow",sans-serif;font-weight:900;font-size:62px;letter-spacing:.02em;line-height:1;color:#fff;text-transform:uppercase;white-space:nowrap}
 .night-title span{color:#FFC72C}
@@ -4517,6 +4672,46 @@ html.stacked .night-banner .nb-main{font-size:34px}
           <p class="seven-note"><span class="ok">&#10003;</span> = on target &middot; OEPE 130 or under &middot; R2P under 100 &middot; KVS 50 or under &middot; Healthy Usage 75% or more</p>
         </section>
 
+        <section class="cowboy-view" aria-label="Cowboy Ranch limited-time offer">
+          <div class="cowboy-head">
+            <h2>Cowboy Ranch</h2>
+            <p>New Limited-Time Sauce &middot; Three LTOs on McCrispy, QPC &amp; Snack Wrap</p>
+          </div>
+          <p class="cowboy-flavor">A creamy, zesty twist on ranch &mdash; <strong>buttery richness, garlic &amp; herbs</strong>, tanginess from <strong>Dijon &amp; lemon</strong>, and a subtle warmth from a <strong>blend of peppers</strong>.</p>
+          <div class="cowboy-cards">
+            <div class="cowboy-card">
+              <div class="cowboy-card-name">Cowboy Ranch McCrispy</div>
+              <ul>
+                <li class="cowboy-bacon"><strong>Don&rsquo;t forget the Bacon!</strong></li>
+                <li>Sauce on Crown <strong>AND</strong> Heel</li>
+                <li>Served in a carton</li>
+                <li class="cowboy-kvs">KVS: Bcn CBRn McCrsp</li>
+              </ul>
+            </div>
+            <div class="cowboy-card">
+              <div class="cowboy-card-name">Cowboy Ranch QPC</div>
+              <ul>
+                <li class="cowboy-bacon"><strong>Don&rsquo;t forget the Bacon!</strong></li>
+                <li>Sauce on Crown <strong>ONLY</strong></li>
+                <li>Served in a carton</li>
+                <li class="cowboy-kvs">KVS: CB Rnch Bcn QPC</li>
+              </ul>
+            </div>
+            <div class="cowboy-card">
+              <div class="cowboy-card-name">Cowboy Ranch Snack Wrap</div>
+              <ul>
+                <li>Wrapper rolled to the <strong>Limited Edition Corner</strong></li>
+                <li>Use the <strong>blue grill slip</strong></li>
+              </ul>
+            </div>
+          </div>
+          <div class="cowboy-strip">
+            <span>Also a Dipping Sauce</span>
+            <span>Bacon &amp; Tomato Can Be Added</span>
+            <span class="cowboy-dates">Soft Sell Jan 5 &middot; All Stores Jan 12 &middot; Phase Out Apr 5</span>
+          </div>
+        </section>
+
         <section class="night-view" data-view="night" aria-label="Closing News Board — Night Mode">
           <div class="night-header">
             <div class="night-title">CLOSING <span>NEWS BOARD</span></div>
@@ -4691,11 +4886,11 @@ html.stacked .night-banner .nb-main{font-size:34px}
           rotInd.textContent = paused ? "Auto-rotate: Paused" : "Auto-rotate: On";
           rotInd.classList.toggle("paused", paused);
         }
-        var VIEW_ORDER = ["off", "seven", "promo", "food", "peak"];
-        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", food: "Food Cost", seven: "6 to 10", peak: "Peak", night: "Night" };
-        var ROT_ORDER = ["off", "seven", "food"];
-        var ROT_DURATIONS = { off: 60000, seven: 40000, food: 40000 };
-        var ROT_ORDER_POST = ["off", "seven", "food"];
+        var VIEW_ORDER = ["off", "seven", "promo", "food", "cowboy", "peak"];
+        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", food: "Food Cost", seven: "6 to 10", cowboy: "Cowboy Ranch", peak: "Peak", night: "Night" };
+        var ROT_ORDER = ["off", "cowboy", "seven", "food"];
+        var ROT_DURATIONS = { off: 60000, cowboy: 40000, seven: 40000, food: 40000 };
+        var ROT_ORDER_POST = ["off", "cowboy", "seven", "food"];
         var PEAK_ROT_ORDER = ["peak", "off"];
         var PEAK_ROT_DURATIONS = { peak: 120000, off: 120000 };
         function rotOrderFor(d) {
@@ -4916,6 +5111,8 @@ html.stacked .night-banner .nb-main{font-size:34px}
           root.classList.toggle("food-on", mode === "food");
           board.classList.toggle("seven-on", mode === "seven");
           root.classList.toggle("seven-on", mode === "seven");
+          board.classList.toggle("cowboy-on", mode === "cowboy");
+          root.classList.toggle("cowboy-on", mode === "cowboy");
           board.classList.toggle("night-on", mode === "night");
           root.classList.toggle("night-on", mode === "night");
           btnOff.classList.toggle("active", mode === "off");
