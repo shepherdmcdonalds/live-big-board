@@ -2363,7 +2363,7 @@
       .stacked .components-panel { overflow: hidden; }
       .stacked .food-head { background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%); }
 
-      /* ---------- 7 AM - 7 PM view (fourth off-peak rotation view) ---------- */
+      /* ---------- 6 AM - 7 PM view (fourth off-peak rotation view) ---------- */
       .seven-view { display: none; }
       .board.seven-on .seven-view {
         display: flex;
@@ -4442,7 +4442,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <button type="button" id="btnOffPeakP">Off-Peak View</button>
             <button type="button" id="btnPromoP">Promotions</button>
             <button type="button" id="btnFoodP">Food Cost</button>
-            <button type="button" id="btnSevenP">6 to 10</button>
+            <button type="button" id="btnSevenP">6 to 7</button>
             <button type="button" id="btnNightP">Night</button>
             <button type="button" id="btnPeakP">Peak Mode</button>
           </div>
@@ -4466,7 +4466,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
                 <button type="button" id="btnOffPeak">Off-Peak View</button>
                 <button type="button" id="btnPromo">Promotions</button>
                 <button type="button" id="btnFood">Food Cost</button>
-                <button type="button" id="btnSeven">6 to 10</button>
+                <button type="button" id="btnSeven">6 to 7</button>
                 <button type="button" id="btnNight">Night</button>
                 <button type="button" id="btnPeak">Peak Mode</button>
               </div>
@@ -4810,7 +4810,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
           </div>
         </section>
 
-        <section class="seven-view" aria-label="6 AM to 10 PM hourly results">
+        <section class="seven-view" aria-label="6 AM to 7 PM hourly results">
           <section class="seven-totals" aria-label="Day totals">
             <div class="totals-head">
               <span class="totals-title">Day totals &middot; Fri Jan 1 &middot; updates hourly when live</span>
@@ -4858,9 +4858,6 @@ html.stacked .night-banner .nb-main{font-size:34px}
             <div class="seven-row"><span class="c-hour">4&ndash;5 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">5&ndash;6 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row"><span class="c-hour">6&ndash;7 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">7&ndash;8 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">8&ndash;9 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
-            <div class="seven-row"><span class="c-hour">9&ndash;10 PM</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span><span class="c-val dash">&mdash;</span></div>
             <div class="seven-row total"><span class="c-hour">Total</span><span class="c-val">119 <span class="mark ok">&#10003;</span></span><span class="c-val">60 <span class="mark ok">&#10003;</span></span><span class="c-val">40 <span class="mark ok">&#10003;</span></span><span class="c-val">91.67% <span class="mark ok">&#10003;</span></span><span class="c-val val-bad">-11.92%</span><span class="c-val rmhc-total">$46.91</span></div>
           </div>
           <div class="seven-rmhc" aria-label="RMHC today">
@@ -5131,7 +5128,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
         var overrideStamp = null; // auto mode at the moment the override was set
         var appliedMode = null;
         /* Auto-rotation (signage): outside peak windows, the rotation
-           runs four screens in order — Home, the DAR (6 to 10),
+           runs four screens in order — Home, the DAR (6 to 7),
            Promotions, and Food Cost. During peak windows, the rotation alternates
            between Game Time (Peak) and Home only.
            Per-view dwell: outside peaks, Home, DAR, Promotions, and Food Cost
@@ -5148,7 +5145,7 @@ html.stacked .night-banner .nb-main{font-size:34px}
           rotInd.classList.toggle("paused", paused);
         }
         var VIEW_ORDER = ["off", "seven", "promo", "food", "cowboy", "peak"];
-        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", food: "Food Cost", seven: "6 to 10", cowboy: "Cowboy Ranch", peak: "Peak", night: "Night" };
+        var VIEW_NAMES = { off: "Off-Peak", promo: "Promotions", food: "Food Cost", seven: "6 to 7", cowboy: "Cowboy Ranch", peak: "Peak", night: "Night" };
         var ROT_ORDER = ["off", "cowboy", "seven", "food"];
         var ROT_DURATIONS = { off: 60000, cowboy: 40000, seven: 40000, food: 40000 };
         var ROT_ORDER_POST = ["off", "cowboy", "seven", "food"];
